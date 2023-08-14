@@ -1,16 +1,16 @@
 **MySQL 8 Enterprise on Centos 7**
-http://shrenikp.blogspot.com/2018/10/mysql-8012-enterprise-edition.html
+* http://shrenikp.blogspot.com/2018/10/mysql-8012-enterprise-edition.html
 
 Download MySQL Software from: 
-- https://edelivery.oracle.com -> Product Pack: "MySQL Enterprise Edition"
-- https://support.oracle.com - > Patches and Updates
+* https://edelivery.oracle.com -> Product Pack: "MySQL Enterprise Edition"
+* https://support.oracle.com - > Patches and Updates
 
 Installing MySQL on Linux Using RPM Packages from Oracle:
-https://dev.mysql.com/doc/mysql-installation-excerpt/8.0/en/linux-installation-rpm.html
+* https://dev.mysql.com/doc/mysql-installation-excerpt/8.0/en/linux-installation-rpm.html
 
 **MySQL 8 Enterprise on Centos 8**
 1. Download MySQL media from: 
-https://edelivery.oracle.com -> Product Pack: "MySQL Enterprise Edition", files for RHEL/CENTOS 8 mysql-commercial-*.el8.x86_64.rpm:
+* https://edelivery.oracle.com -> Product Pack: "MySQL Enterprise Edition", files for RHEL/CENTOS 8 mysql-commercial-*.el8.x86_64.rpm:
 - V1034862-01.zip   - 1gb
 - V1034870-01.zip   - 0.5gb
 
@@ -101,11 +101,11 @@ Bye
 ```
 
 **MySQL 8 Master-Master Replication**
-https://www.alessandronuccio.it/2021/01/08/mysql-8-master-master-replication/
+* https://www.alessandronuccio.it/2021/01/08/mysql-8-master-master-replication/
 
 **MySQL 8 InnoDB Cluster**
-Install and deploy MySQL 8 InnoDB Cluster with 3 nodes under CentOS 8 and MySQL Router for HA
-https://ahelpme.com/software/mysql/install-and-deploy-mysql-8-innodb-cluster-with-3-nodes-under-centos-8-and-mysql-router-for-ha/
+* Install and deploy MySQL 8 InnoDB Cluster with 3 nodes under CentOS 8 and MySQL Router for HA
+* https://ahelpme.com/software/mysql/install-and-deploy-mysql-8-innodb-cluster-with-3-nodes-under-centos-8-and-mysql-router-for-ha/
 
 
 
