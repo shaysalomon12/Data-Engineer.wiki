@@ -61,7 +61,9 @@ db.killOp(<opid>)
 mongotop
 ```
 ## Statistics about MongoDB operatrions (bash):
+```
 mongostat
+```
 
 # Profiling
 - Verify current profiling status
