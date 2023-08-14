@@ -342,7 +342,7 @@ SET NOCOUNT OFF
 SELECT TOP 50 * FROM #AllTables ORDER BY Total_MB desc;
 ```
 
-# Backups
+## Backups
 ```sql
 SELECT 
    CONVERT(CHAR(100), SERVERPROPERTY('Servername')) AS Server, 
