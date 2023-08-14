@@ -1,3 +1,4 @@
+# Creating Container
 1. Verify Docker Desktop is running. Open PowerShell. Pull latest Centos 8 docker image:
 
 * Create the virtual network driver (PowerShell):
@@ -53,7 +54,7 @@ systemctl start sshd
 ```
 ssh root@127.0.0.1 -p 22
 ```
-10. Manage Dockers from **Docekr Desktop** GUI:
+# Manage Dockers from **Docekr Desktop** GUI:
 - **List images:**
 ![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/92c49b7e-e610-4c24-8083-48e7ca81d471)
 - **List containers:**
