@@ -6,7 +6,7 @@ docker network create --driver bridge some-network
 ```
 * Pull and start Centos 8 image
 ```
-docker run -d -v /sys/fs/cgroup:/sys/fs/cgroup:ro -h myCentos8 --name myCentos8 --network some-network -p 153:22 -p 3327:3306 --memory 1g --privileged=true -it centos /usr/sbin/init
+docker run -d -v /sys/fs/cgroup:/sys/fs/cgroup:ro -h myCentos8 --name myCentos8 --network some-network -p 22:22 -p 3306:3306 --memory 1g --privileged=true -it centos /usr/sbin/init
 ```
 
 2. Show running containers (PowerShell):
@@ -51,6 +51,6 @@ systemctl start sshd
 
 9. Connect to Linux from MobaXterm (or Putty):
 ```
-ssh root@127.0.0.1 -p 153
+ssh root@127.0.0.1 -p 22
 ```
 
