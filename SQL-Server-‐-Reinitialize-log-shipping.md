@@ -117,7 +117,7 @@ Go to "Transaction Log Shipping" and start configuring Log Shipping:
 
 **When done with configuration settings click "ok" and wait for the process to finish:**
 
-<IMG  src="https://www.mssqltips.com/tipimages2/2301_image10.jpg"  alt="save log shipping configuration"/>
+![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/d11eef64-8788-43d7-8ab6-85bd2c26b2bf)
 
 For a more detailed steps see here:
 - https://www.mssqltips.com/sqlservertip/2301/step-by-step-sql-server-log-shipping/
