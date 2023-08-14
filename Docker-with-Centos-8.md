@@ -40,7 +40,6 @@ sed -i 's|#baseurl=http://mirror.centos.org|baseurl=http://vault.centos.org|g' /
 
 7. Install ssh (bash):
 * https://www.linkedin.com/pulse/ssh-docker-container-centos-yashwanth-medisetti/
-* From Linux (bash):
 ``` bash
 yum install openssh-clients openssh-server passwd
 ```
