@@ -19,7 +19,7 @@ where primary_database = '<database_name>';
 ```
 
 Or use this link
-https://learn.microsoft.com/en-us/sql/database-engine/log-shipping/remove-a-secondary-database-from-a-log-shipping-configuration-sql-server?view=sql-server-ver15
+- https://learn.microsoft.com/en-us/sql/database-engine/log-shipping/remove-a-secondary-database-from-a-log-shipping-configuration-sql-server?view=sql-server-ver15
 
 For example, to reinitialize Log Shipping for cetgroups3:
 
