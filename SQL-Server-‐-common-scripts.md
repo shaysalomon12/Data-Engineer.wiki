@@ -4,11 +4,11 @@
 ## Ola Hallengren’s free database maintenance scripts
 https://ola.hallengren.com/
 
-SQL Server database backup history and no backups:
+## SQL Server database backup history and no backups:
 https://www.mssqltips.com/sqlservertip/1601/script-to-retrieve-sql-server-database-backup-history-and-no-backups/
 
-Create CPU stress
-=================
+## Create CPU stress
+```sql
 declare @i int = 0;
 
 while @i < 1000000000 
@@ -24,9 +24,10 @@ begin
 	WAITFOR DELAY '00:00:05';
 	set @i = @i +1;
 end
+```
 
-Populate a table using while loop
-=================================
+## Populate a table using while loop
+```
 create table demo123(id int, text varchar(100));
 
 declare @i int = 1;
@@ -40,13 +41,13 @@ end
 GO
 
 select * from demo123;
+```
 
-Databases Size
-==============
-https://database.guide/6-ways-to-check-the-size-of-a-database-in-sql-server-using-t-sql/
+## Databases Size
+- https://database.guide/6-ways-to-check-the-size-of-a-database-in-sql-server-using-t-sql/
 
-Datafiles size per Database
-===========================
+## Datafiles size per Database
+```
 SELECT 
     db.name AS                                   [Database Name], 
     mf.name AS                                   [Logical Name], 
@@ -66,13 +67,15 @@ FROM
      INNER JOIN sys.databases AS db ON
             db.database_id = mf.database_id
 ORDER BY 5 desc;
+```
 
-Table size
-==========
+## Table size
+```sql
 EXEC sp_spaceused N'dbo.DevErrorLog';
+```
 
-Batch copy between 2 tables in chuncks
-======================================
+## Batch copy between 2 tables in chuncks
+```sql
 Source table: [USSQL].[common].[dbo].[DevErrorLog] - (remote database)
 Target table: [common].[dbo].[DevErrorLog_demo]    - (local database)  
 
@@ -118,9 +121,10 @@ BEGIN
     SET @ID  = @ID+@STEP
 	
 END
+```
 
-Populate demo table using while loop
-====================================
+## Populate demo table using while loop
+```sql
 create table demo123 (id int, text varchar(100));
 
 DECLARE 
