@@ -50,7 +50,7 @@ docker exec -it myCentos8 bash
 
 6. Enable repository access (bash):
 
-``` bash
+```bash
 cd /etc/yum.repos.d/
 sed -i 's/mirrorlist/#mirrorlist/g' /etc/yum.repos.d/CentOS-*
 sed -i 's|#baseurl=http://mirror.centos.org|baseurl=http://vault.centos.org|g' /etc/yum.repos.d/CentOS-*
@@ -58,12 +58,12 @@ sed -i 's|#baseurl=http://mirror.centos.org|baseurl=http://vault.centos.org|g' /
 
 7. Install ssh (bash):
 * https://www.linkedin.com/pulse/ssh-docker-container-centos-yashwanth-medisetti/
-``` bash
+```bash
 yum install openssh-clients openssh-server passwd
 ```
 
 8. Start ssh server (bash):
-``` bash
+```bash
 systemctl start sshd
 ``` 
 
