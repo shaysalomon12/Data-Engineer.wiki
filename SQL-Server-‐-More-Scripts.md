@@ -255,7 +255,7 @@ SELECT sjob.name AS JobName
 ;
 ```
 
-## Run job AZURE_DEV_ETL on remote Instance using Linked Server BIDEV16 ----
+## Run job AZURE_DEV_ETL on remote Instance using Linked Server BIDEV16
 ```sql
 DECLARE 
 	@linked_srv	varchar(20)	= '[BIDEV16]',
