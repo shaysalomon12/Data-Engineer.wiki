@@ -93,10 +93,10 @@ Once all Log Shipping settings for the database are removed, it's time to config
 Connect to Primary Server, expand databases, right click the database we want to configure for Log Shipping and choose properties.
 Go to "Transaction Log Shipping" and start configuring Log Shipping:
 
-primary_database: **cetgroups3**
-backup_directory: **\\\bsql\Log_Shipping\cetgroups3**
-backup_share: **\\\bsql\Log_Shipping\cetgroups3**
-backup_retention_period: **7200**
+* primary_database: `cetgroups3`
+* backup_directory: `\\bsql\Log_Shipping\cetgroups3`
+* backup_share: `\\bsql\Log_Shipping\cetgroups3`
+* backup_retention_period: **7200**
 
 **Database Properties - cetgroups3**
 
