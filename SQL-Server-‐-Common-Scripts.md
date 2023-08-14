@@ -46,6 +46,24 @@ select * from demo123;
 ## Databases Size
 - https://database.guide/6-ways-to-check-the-size-of-a-database-in-sql-server-using-t-sql/
 
+```sql
+SELECT
+  server_name = CONVERT(sysname, SERVERPROPERTY('ServerName'))
+, db.name AS database_name, db.recovery_model_desc
+, database_size_mb = (SELECT SUM(size) FROM sys.master_files AS mf WHERE mf.database_id = db.database_id) / 128
+, MAX(CASE WHEN type = 'D' THEN backup_start_date END) AS last_full_backup_start_date
+, MAX(CASE WHEN type = 'I' THEN backup_start_date END) AS last_diff_backup_start_date
+, MAX(CASE WHEN type = 'L' THEN backup_start_date END) AS last_log_backup_start_date
+, MIN(bs.software_vendor_id) AS min_backup_software_vendor
+, MAX(bs.software_vendor_id) AS max_backup_software_vendor
+, MAX(bs.description) AS sample_backup_description
+FROM sys.databases AS db
+LEFT JOIN msdb..backupset AS bs ON bs.database_name = db.name
+WHERE db.database_id > 4 AND db.state = 0 AND DATABASEPROPERTYEX(db.[name], 'Updateability') = 'READ_WRITE' AND db.name NOT IN ('SSISDB', 'ReportServerTempDB')
+GROUP BY db.name, db.recovery_model_desc, db.database_id
+;
+```
+
 ## Datafiles size per Database
 ```sql
 SELECT 
