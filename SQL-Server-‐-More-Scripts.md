@@ -1,4 +1,4 @@
-## How to Find Unused Databases in SQL Server:
+## Find Unused Databases in SQL Server:
 - https://www.mssqltips.com/sqlservertip/6876/how-to-find-unused-databases-in-sql-server/
 
 ## Ola Hallengren’s free database maintenance scripts
