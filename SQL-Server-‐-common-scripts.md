@@ -138,10 +138,8 @@ BEGIN TRAN
 WHILE (@ID <= 200001)
 	
 	BEGIN 
-		
-		insert into demo123 (id, text) values (@ID, 'This is line no ' + CAST(@ID AS VARCHAR))
-		SET @ID  = @ID+1
-	
+	  insert into demo123 (id, text) values (@ID, 'This is line no ' + CAST(@ID AS VARCHAR))
+	  SET @ID  = @ID+1
 	END
 COMMIT 
 
@@ -433,7 +431,7 @@ WHERE 1 = 1
 ;
 ```
 
-## Find stored procedures by **name **in all databases
+## Find stored procedures by name in all databases
 - https://dba.stackexchange.com/questions/130399/script-to-find-the-list-of-stored-procedures-in-all-databases
 ```sql
 CREATE TABLE #SPs (db_name varchar(100), name varchar(100), object_id int);
@@ -608,37 +606,29 @@ order by 1;
 SP_HELPINDEX 'tablename'
 ```
 
-When and How to Shrink Your Database
-====================================
-https://www.madeiradata.com/post/when-and-how-to-shrink-your-database
+## When and How to Shrink Your Database
+- https://www.madeiradata.com/post/when-and-how-to-shrink-your-database
+- https://www.sqlskills.com/blogs/paul/why-you-should-not-shrink-your-data-files/
 
-https://www.sqlskills.com/blogs/paul/why-you-should-not-shrink-your-data-files/
+## Script to shrink datafiles:
+- https://github.com/MadeiraData/MadeiraToolbox/blob/41cc4e55cf9d687e25372148fcb88e916b2a5b29/Utility%20Scripts/Shrink_Database_File_in_Specified_Increments.sql
+- https://eitanblumin.com/2020/04/07/troubleshooting-long-running-shrink-operations/
 
+## Developer database permissions
+- https://davidwimbush.wordpress.com/2016/01/06/developer-database-permissions/
+- https://www.sqlservercentral.com/blogs/define-sql-server-database-permissions-for-development-team
 
-Script to shrink datafiles:
-https://github.com/MadeiraData/MadeiraToolbox/blob/41cc4e55cf9d687e25372148fcb88e916b2a5b29/Utility%20Scripts/Shrink_Database_File_in_Specified_Increments.sql
+## Script to Drop All Orphaned SQL Server Database Users
+- https://www.mssqltips.com/sqlservertip/3439/script-to-drop-all-orphaned-sql-server-database-users/
 
-https://eitanblumin.com/2020/04/07/troubleshooting-long-running-shrink-operations/
+# How to move SQL database files (MDF and LDF) to another location
+- https://www.sqlshack.com/move-sql-database-files-mdf-ldf-another-location/
+- https://www.mssqltips.com/sqlservertip/1774/move-sql-server-transaction-log-files-to-a-different-location-via-tsql-and-ssms/
 
-Developer database permissions
-==============================
-https://davidwimbush.wordpress.com/2016/01/06/developer-database-permissions/
-
-https://www.sqlservercentral.com/blogs/define-sql-server-database-permissions-for-development-team
-
-
-Script to Drop All Orphaned SQL Server Database Users
-=====================================================
-https://www.mssqltips.com/sqlservertip/3439/script-to-drop-all-orphaned-sql-server-database-users/
-
-How to move SQL database files (MDF and LDF) to another location
-================================================================
-https://www.sqlshack.com/move-sql-database-files-mdf-ldf-another-location/
-
-https://www.mssqltips.com/sqlservertip/1774/move-sql-server-transaction-log-files-to-a-different-location-via-tsql-and-ssms/
-
-SQL Server uptime
-=================
+## SQL Server uptime
+```sql
 use master
 go
-select sqlserver_start_time as  [SQL Server Instance Uptime] from sys.dm_os_sys_info;
+select sqlserver_start_time as  [SQL Server Instance Uptime] from sys.dm_os_sys_info
+;
+```
