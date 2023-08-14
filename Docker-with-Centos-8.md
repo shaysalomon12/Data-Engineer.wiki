@@ -72,13 +72,13 @@ systemctl start sshd
 ssh root@127.0.0.1 -p 22
 ```
 # Manage Dockers from **Docekr Desktop** GUI:
-- **List images:**
+- **List Images:**
 ![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/92c49b7e-e610-4c24-8083-48e7ca81d471)
-- **List containers:**
+- **List Containers:**
 ![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/df04263f-63e8-42f9-a463-21e37c64a004)
-- **Terminal for a container: **
+- **Terminal for a Container: **
 ![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/6059289f-8d7b-4f67-8211-aef7f511ce3a)
-- **Log for container:**
+- **Log for Container:**
 ![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/a837b0bd-ebeb-4fb5-afae-23a59e3b4599)
 
  
