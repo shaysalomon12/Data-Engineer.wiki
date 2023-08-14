@@ -15,20 +15,37 @@ This is a persistant image. Any change made inside the Docker will be saved.
 ```
 docker ps
 ```
+Output
+```
+CONTAINER ID   IMAGE     COMMAND            CREATED        STATUS          PORTS                NAMES
+46fa9600b9c1   centos    "/usr/sbin/init"   25 hours ago   Up 33 minutes   0.0.0.0:22->22/tcp   **myCentos8**
+```
 
 3. Show networks (PowerShell):
 ```
 docker network ls
 ```
-
+Output
+```
+NETWORK ID     NAME           DRIVER    SCOPE
+beaac8852cb9   bridge         bridge    local
+c2151a6a2dcd   host           host      local
+67183e41ce39   none           null      local
+e631a347fcd6   some-network   bridge    local
+```
 4. Show online statistics for containers (PowerShell):
 ```
 docker stats
 ```
+Output
+```
+CONTAINER ID   NAME        CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O   PIDS
+46fa9600b9c1   myCentos8   0.00%     29.51MiB / 1GiB     2.88%     38.5kB / 36.4kB   0B / 0B     12
+```
 
 5. Connect to Linux bash (PowerShell):
 ```
-docker exec -it (container_name) bash
+docker exec -it myCentos8 bash
 ```
 
 6. Enable repository access (bash):
