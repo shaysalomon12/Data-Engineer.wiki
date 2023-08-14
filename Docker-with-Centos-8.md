@@ -8,6 +8,7 @@ docker network create --driver bridge some-network
 ```
 docker run -d -v /sys/fs/cgroup:/sys/fs/cgroup:ro -h myCentos8 --name myCentos8 --network some-network -p 22:22 -p 3306:3306 --memory 1g --privileged=true -it centos /usr/sbin/init
 ```
+This is a persistant image. Any change made inside the Docker will be saved.
 
 2. Show running containers (PowerShell):
 ```
