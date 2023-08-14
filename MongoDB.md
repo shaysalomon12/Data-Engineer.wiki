@@ -208,15 +208,15 @@ import pql              # Python-Query-Language: translates python expressions t
 
 # MongoDB connection string
 myClient = MongoClient(
-    host='172.17.30.23:27017',
+    host='<server_ip_address>:27017',
     serverSelectionTimeoutMS=3000,
-    username="sa",
-    password="global11!"
+    username="<username>",
+    password="<password>"
 )
 
 # Select Database and Collection
-myDB = myClient["test"]
-myCollection = myDB["demo"]
+myDB = myClient["<db_name>"]
+myCollection = myDB["<collection_name>"]
 
 # Query collection test.demo for number = '1000-10'
 myQuery = {
