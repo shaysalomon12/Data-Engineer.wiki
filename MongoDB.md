@@ -135,28 +135,31 @@ We can see the the explain results:
 "rejectedPlans" - candidate plans that were rejected
 ```
 
-- How to Use the MongoDB Profiler and explain() to Find Slow Queries:
+## How to Use the MongoDB Profiler and explain() to Find Slow Queries:
 - https://studio3t.com/knowledge-base/articles/mongodb-query-performance/
 
-Handling Slow Queries in MongoDB - Part 1: Investigation:
+## Handling Slow Queries in MongoDB - Part 1: Investigation:
 https://rockset.com/blog/handling-slow-queries-in-mongodb-part-1-investigation/
 
-Log Messages
-============
-Searching for errors inside log file:
-# cat /var/log/mongodb/mongod.log | grep '** ERROR:'
+## Log Messages
+Searching for errors inside log file (bash):
+```
+cat /var/log/mongodb/mongod.log | grep '** ERROR:'
 
-Or
+-- Or
 # cat /var/log/mongodb/mongod.log | /run/mtools/jq
+```
 
-Explaining Log Messages codes:
-https://www.mongodb.com/docs/manual/reference/log-messages/
+- Explaining Log Messages codes:
+- https://www.mongodb.com/docs/manual/reference/log-messages/
 
 At the bottom of the page of the following link (Log Parsing Examples) you can see
-examples of querying the log:
-https://www.mongodb.com/docs/manual/reference/log-messages/#std-label-log-messages-configure-verbosity
 
-Examples:
+- examples of querying the log:
+- https://www.mongodb.com/docs/manual/reference/log-messages/#std-label-log-messages-configure-verbosity
+
+Examples (bash):
+```
 -- Find all error messages in JSON attribute ".attr.error.errmsg"  that are "Connection reset by peer":
 # /run/mtools/jq '. | select(.attr.error.errmsg=="Connection reset by peer")' /var/log/mongodb/mongod.log.2022-12-23T00-00-01
 
@@ -185,20 +188,20 @@ Examples:
 /run/mtools/jq '. | select(.t["$date"] >= "2023-02-21T17:30:00.000" and .t["$date"] <= "2023-02-21T18:30:00.000" and .attr.durationMillis>=20000)' /var/log/mongodb/mongod.log > slow_queries_over_200ms_20230222.txt
 
 /run/mtools/jq '. | select(.t["$date"] >= "2023-02-21T17:30:00.000" and .t["$date"] <= "2023-02-21T18:30:00.000" and .attr.durationMillis>=20000 and .c != "COMMAND")' /var/log/mongodb/mongod.log > slow_queries_over_2000ms_20230222.json
+```
 
+- More examples inside this link:
+- https://www.mongodb.com/docs/manual/reference/log-messages/#std-label-log-messages-configure-verbosity
 
-
-
-And more examples inside this link:
-https://www.mongodb.com/docs/manual/reference/log-messages/#std-label-log-messages-configure-verbosity
-
-
--- Count all types of messages in JSON attribute ".msg":
+```
+- Count all types of messages in JSON attribute ".msg":
 # /run/mtools/jq -cr '.msg' /var/log/mongodb/mongod.log.2022-12-23T00-00-01 | grep -v null | sort | uniq -c | sort -rn
 
 /run/mtools/jq '.[] | select(.msg=="Successful authentication") | .client' /var/log/mongodb/mongod.log.2022-12-23T00-00-01
+```
 
-/* ---------------- Python script to access MongoDB --------------------------- */
+## Python script to access MongoDB
+``` python
 from pymongo import MongoClient
 import pandas as pd     # Not sure Pandas can show in PyCharm
 import pql              # Python-Query-Language: translates python expressions to MongoDB queries.
@@ -268,14 +271,10 @@ for x in myDoc:
 { "_id" : ObjectId("63a44653246733a1f7983548"), "number" : "1000-57", "currency" : "EUR", "balance" : 18177.16463380504 }
 Type "it" for more
 >
+```
 
--- Convert SQL to MongoDB query
-https://www.javainuse.com/sql2mongo
-
-https://www.site24x7.com/tools/sql-to-mongodb.html
-
-https://klaus.dk/sqltomongodb/
-
-, { "_id": 0,  "id": 1,  "number": 1,  "currency": 1,  "balance": 1}
+## Convert SQL to MongoDB query
+- https://www.javainuse.com/sql2mongo
+- https://www.site24x7.com/tools/sql-to-mongodb.html
 
 
