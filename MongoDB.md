@@ -245,9 +245,10 @@ for x in myDoc:
 
 # PQL translates python expressions to MongoDB queries.
 # print(pql.SchemaFreeParser("a > 1 and b == 'foo'))
-/* ---------------- Python script to access MongoDB --------------------------- */
+```
 
--- List all records with "balance" between 20 and 30
+## List all records with "balance" between 20 and 30
+```
 > db.demo.find({"balance" : {"$gte" : 20, "$lte" : 30000}})
 { "_id" : ObjectId("63a44653246733a1f7983512"), "number" : "1000-3", "currency" : "EUR", "balance" : 29204.58508321875 }
 { "_id" : ObjectId("63a44653246733a1f7983515"), "number" : "1000-6", "currency" : "EUR", "balance" : 22560.731939550726 }
