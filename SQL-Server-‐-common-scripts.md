@@ -2,10 +2,10 @@
 - https://www.mssqltips.com/sqlservertip/6876/how-to-find-unused-databases-in-sql-server/
 
 ## Ola Hallengren’s free database maintenance scripts
-https://ola.hallengren.com/
+- https://ola.hallengren.com/
 
 ## SQL Server database backup history and no backups:
-https://www.mssqltips.com/sqlservertip/1601/script-to-retrieve-sql-server-database-backup-history-and-no-backups/
+- https://www.mssqltips.com/sqlservertip/1601/script-to-retrieve-sql-server-database-backup-history-and-no-backups/
 
 ## Create CPU stress
 ```sql
@@ -27,7 +27,7 @@ end
 ```
 
 ## Populate a table using while loop
-```
+```sql
 create table demo123(id int, text varchar(100));
 
 declare @i int = 1;
@@ -47,7 +47,7 @@ select * from demo123;
 - https://database.guide/6-ways-to-check-the-size-of-a-database-in-sql-server-using-t-sql/
 
 ## Datafiles size per Database
-```
+```sql
 SELECT 
     db.name AS                                   [Database Name], 
     mf.name AS                                   [Logical Name], 
@@ -148,10 +148,10 @@ COMMIT
 
 select count(*) from demo123;
 select top 10 * from demo123;
- 
+``` 
 
-Disks used and free space
-=========================
+## Disks used and free space
+```sql
 SELECT distinct(volume_mount_point) as 'Disk', 
   format(total_bytes/1048576, 'N') as 'Size (MB)', 
   format(available_bytes/1048576, 'N') as 'Free (MB)',
@@ -160,16 +160,18 @@ FROM sys.master_files AS f CROSS APPLY
   sys.dm_os_volume_stats(f.database_id, f.file_id)
 group by volume_mount_point, total_bytes/1048576, 
   available_bytes/1048576 order by 1;
+```
 
-Blocking sessions
-=================
+## Blocking sessions
+```sql
 SELECT session_id, wait_duration_ms, wait_type, blocking_session_id 
 FROM sys.dm_os_waiting_tasks 
 WHERE blocking_session_id <> 0
 GO
+```
 
-Jobs
-====
+## Jobs
+```sql
 -- Currently running jobs - script 1
 SELECT
 	ja.job_id,
@@ -234,13 +236,11 @@ SELECT sjob.name AS JobName
         LEFT JOIN  msdb.dbo.sysjobhistory hist ON hist.job_id = act.job_id AND hist.instance_id = act.job_history_id
         WHERE ACT.start_execution_date IS NOT NULL AND ACT.stop_execution_date IS NULL
         ORDER BY ACT.start_execution_date DESC
-		;
+;
+```
 
-
-
-
-
----- Run job AZURE_DEV_ETL on remote Instance using Linked Server BIDEV16 ----
+## Run job AZURE_DEV_ETL on remote Instance using Linked Server BIDEV16 ----
+```sql
 DECLARE 
 	@linked_srv	varchar(20)	= '[BIDEV16]',
 	@job_name	varchar(50) = N'AZURE_DEV_ETL',
@@ -250,9 +250,10 @@ DECLARE
 set @cmd = 'exec ' + @linked_srv + '.msdb.dbo.sp_start_job @job_name = '+ @job_name;
 print (@cmd)
 exec (@cmd);
+```
 
-
--- List currently running jobs on remote instance USSQL
+## List currently running jobs on remote instance USSQL
+```sql
 set @cmd =  'SELECT ' +
                 'job.name, ' +
                 'job.job_id, ' + 
@@ -283,10 +284,10 @@ set @cmd =  'SELECT ' +
 
 print (@cmd)
 exec (@cmd);
+```
 
-
-Tables size with rows (for current database)
-============================================
+## Tables size with rows (for current database)
+```sql
 select * from (
 SELECT
 s.Name AS SchemaName,
@@ -302,9 +303,9 @@ INNER JOIN sys.allocation_units a ON p.partition_id = a.container_id
 INNER JOIN sys.schemas s ON t.schema_id = s.schema_id
 GROUP BY t.Name, s.Name, p.Rows
 ) a order by Total_MB desc;
-
-List size for ALL tables from ALL databases
-===========================================
+```
+## List size for ALL tables from ALL databases
+```sql
 select upper (@@SERVERNAME)
 GO
 
@@ -341,15 +342,10 @@ GROUP BY t.Name, s.Name, p.Rows' ;
 
 SET NOCOUNT OFF
 SELECT TOP 50 * FROM #AllTables ORDER BY Total_MB desc;
+```
 
-Backups
-=======
---------------------------------------------------------------------------------- 
---Database Backups for all databases For Previous Week 
---------------------------------------------------------------------------------- 
-https://learn.microsoft.com/en-us/sql/relational-databases/system-tables/backupset-transact-sql?view=sql-server-ver16
-
-
+# Backups
+```sql
 SELECT 
    CONVERT(CHAR(100), SERVERPROPERTY('Servername')) AS Server, 
    msdb.dbo.backupset.database_name, 
@@ -378,15 +374,15 @@ WHERE
 ORDER BY 
    msdb.dbo.backupset.database_name
    -- msdb.dbo.backupset.backup_finish_date desc;
+```
 
-Top Queries from [dbo].[usp_TrackWhatsRunningNow]
-================================================= 
-Get start_id and end_id from:
+## Top Queries from [dbo].[usp_TrackWhatsRunningNow]
+```sql
+-- Get start_id and end_id from:
 select min(id), max(id)
 from dba.dbo.LongRunningQueries 
 where monitortime > '2022-12-21 00:00:00.000' --> the scope of monitoring
 order by 1;
-
 
 select
     statement_text,
@@ -397,23 +393,10 @@ from dba.dbo.LongRunningQueries
 where id between  <start_id> and <end_id>
 group by statement_text
 order by 2 desc;
+```
 
-LogShipping jobs fails to restore
-=================================
-/*
-BSQL.Cetentities from USSQL   487,512.13 MB
-BSQL.cetgroups3  from USSQL   147,723.13 MB
-BSQL.Common		 from USSQL	2,071,327.13 MB	- Not active
-BSQL.Lms		 from USSQL   901,076.25 MB 
-BSQL.Cetstore    from ZSSQL    24,684.00 MB
-*/
-
-
-how to reinitialize log shipping:
-https://dba.stackexchange.com/questions/118521/how-to-reinitialize-log-shipping
-
-Find lsn
-========
+## Find lsn
+```sql
 select @@SERVERNAME
 GO
 
@@ -431,24 +414,13 @@ SELECT
 FROM msdb.dbo.backupset
 where database_name = 'cetgroups3'
 order by 6 desc;
+```
 
-Step By Step SQL Server Log Shipping:
-https://www.mssqltips.com/sqlservertip/2301/step-by-step-sql-server-log-shipping/
+## Step By Step SQL Server Log Shipping:
+- https://www.mssqltips.com/sqlservertip/2301/step-by-step-sql-server-log-shipping/
 
-Smart Control Alternative
-=========================
-select @@SERVERNAME
-GO
-
--- Run Job 
-USE [msdb]
-GO  
-  
-EXEC dbo.sp_start_job N'LSRestore_ZSSQL-AZURE_CetStore' ;  
-GO 
-
-
--- Active process
+## Active process
+```sql
 SELECT *,
     DB_NAME(dbid) as DBName, 
 	status
@@ -459,18 +431,19 @@ WHERE 1 = 1
 	AND dbid > 4
 	-- AND DB_NAME(dbid) IN (N'Cetentities',N'cetgroups3',N'Common',N'Lms')
 ;
+```
 
-Find stored procedures by name in all databases
-===============================================
-https://dba.stackexchange.com/questions/130399/script-to-find-the-list-of-stored-procedures-in-all-databases
-
+## Find stored procedures by **name **in all databases
+- https://dba.stackexchange.com/questions/130399/script-to-find-the-list-of-stored-procedures-in-all-databases
+```sql
 CREATE TABLE #SPs (db_name varchar(100), name varchar(100), object_id int);
 EXEC sp_msforeachdb 'USE [?]; INSERT INTO #SPs select ''?'', name, object_id from sys.procedures'
 
 SELECT * FROM #SPs where name like '%<name_of_stored_procedure>%' order by 1;
+```
 
-Find stored procedures by text in all databases
-===============================================
+## Find stored procedures by text in all databases
+```sql
 DROP TABLE #SPs
 GO
 
@@ -486,15 +459,16 @@ GO
 
 SELECT * FROM #SPs where text like '%cmdshell%' or text like '%Database Mail%' order by 1;
 GO
+```
 
-BCP
-===
-Exporting table [common].[dbo].[Thumbnailing_SourceImages] to a csv file:
-
+## BCP (bulk copy program)
+- Exporting table [common].[dbo].[Thumbnailing_SourceImages] to a csv file:
+```cmd
 C:\> BCP [common].[dbo].[Thumbnailing_SourceImages] out G:\SqlBackup\Offline_Databases\Thumbnailing_SourceImages.csv -S TESTINGSQL -U naya5 -P 9451P9Qt%&h! -c -b1000 -t, -r \n
+```
 
-List all failed jobs
-====================
+## List all failed jobs
+```sql
 SELECT  
         h.server,
         j.[name] as job_name,  
@@ -507,10 +481,10 @@ FROM    msdb.dbo.sysjobhistory h
 WHERE    h.run_status = 0 -- Failure  
          AND MSDB.dbo.agent_datetime(h.run_date,h.run_time) >= GETDATE()-7
 ORDER BY h.instance_id DESC;
+```
 
-
-Most Active Databases by Tables access
-======================================
+## Most Active Databases by Tables access
+```sql
 select @@SERVERNAME;
 
 WITH DB_SIZE as
@@ -538,7 +512,7 @@ GROUP BY db.name,  ds.Total_Size_MB
 ORDER BY 3 desc
 ;
 
-For Databases in Azure:
+- For Databases in Azure:
 select @@SERVERNAME;
 
 WITH DB_SIZE as
@@ -561,33 +535,14 @@ WHERE db_id(db.name) > 4
 GROUP BY db.name,  ds.Total_Size_MB
 ORDER BY 3 desc
 ;
+```sql
 
+## Azure Backup Center
+- https://learn.microsoft.com/en-us/azure/backup/restore-sql-database-azure-vm
+- Choose Vaults Subscription == CET AE
 
-Azure Backup Center
-===================
-https://learn.microsoft.com/en-us/azure/backup/restore-sql-database-azure-vm
-Choose Vaults Subscription == CET AE
-
-
-FSQL2 - Free log space
-======================
-USE [master]
-GO
-ALTER DATABASE [Bagrut] SET RECOVERY SIMPLE WITH NO_WAIT
-GO
-
-USE [Bagrut]
-GO
-DBCC SHRINKFILE (N'Bagrut_Log' , 0, TRUNCATEONLY)
-GO
-
-USE [master]
-GO
-ALTER DATABASE [Bagrut] SET RECOVERY FULL WITH NO_WAIT
-GO
-
-Run Integrity Check for all Databases
-=====================================
+## Run Integrity Check for all Databases
+```sql
 DECLARE @name VARCHAR(50) -- database name 
 
 DECLARE db_cursor CURSOR FOR 
@@ -606,47 +561,38 @@ END
 
 CLOSE db_cursor  
 DEALLOCATE db_cursor 
+```
 
-Convert recovery_model SIMPLE to Full
-=====================================
+## Convert recovery_model SIMPLE to Full
+```sql
 select 'ALTER DATABASE [' + db.name + '] SET RECOVERY FULL WITH NO_WAIT;' AS command
 FROM sys.databases AS db
 WHERE db.database_id > 4 
 AND db.state = 0 
 AND db.recovery_model_desc = 'SIMPLE';
+```
 
+## Data Masking function
+- http://techbrat.blogspot.com/2012/12/scrambled.html
 
-Data Masking function
-=====================
-http://techbrat.blogspot.com/2012/12/scrambled.html
+## Restore System Databases (master, msdb, model)
+- Fined the exact SQL Server version and Service PAck:
+- https://www.mssqltips.com/sqlservertip/2571/restoring-sql-server-system-databases-msdb-and-model/
 
-
-Restore System Databases (master, msdb, model)
-==============================================
--- Fined the exact SQL Server version and Service PAck:
-https://www.mssqltips.com/sqlservertip/2571/restoring-sql-server-system-databases-msdb-and-model/
-
--- Restore master, msdb, model:
+- Restore master, msdb, model:
 https://codingsight.com/sql-server-restore-system-databases/
 
-Restore Users Databases to point-in-timestamp
-=============================================
--- Using SSMS
-https://campus.barracuda.com/product/backup/doc/15892599/how-to-restore-a-microsoft-sql-database-to-a-point-in-time/
+## Restore Users Databases to point-in-timestamp
+- Using SSMS
+- https://campus.barracuda.com/product/backup/doc/15892599/how-to-restore-a-microsoft-sql-database-to-a-point-in-time/
+- Using commands
+- https://www.sentryone.com/blog/how-to-point-in-time-recovery-sql-server-database
 
--- Using commands
-https://www.sentryone.com/blog/how-to-point-in-time-recovery-sql-server-database
+## sp_whoisactive
+- https://www.sqlshack.com/monitoring-activities-using-sp_whoisactive-in-sql-server/
 
--- Commvault - Restoring a SQL Server Instance
-https://documentation.commvault.com/v11/essential/147482_restoring_sql_server_instance.html
-
-
-sp_whoisactive
-==============
-https://www.sqlshack.com/monitoring-activities-using-sp_whoisactive-in-sql-server/
-
-List connected sessions
-=======================
+## List connected sessions
+```sql
 select
 	host_name,
 	status,
@@ -655,10 +601,12 @@ from sys.dm_exec_sessions
 where host_name is not null
 group by host_name, status
 order by 1;
+```
 
-List indexes for a table
-========================
+## List indexes for a table
+```sql
 SP_HELPINDEX 'tablename'
+```
 
 When and How to Shrink Your Database
 ====================================
