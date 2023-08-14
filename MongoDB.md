@@ -45,9 +45,9 @@ db.currentOp()
 ```
 
 Look at:
-"opid"  			--> the process_id
-"secs_running"			--> seconds this process is running
-"microsecs_running"		--> NumberLong(<number of msec this process is running>)
+- "opid"  			--> the process_id
+- "secs_running"			--> seconds this process is running
+- "microsecs_running"		--> NumberLong(<number of msec this process is running>)
 
 Any process running more than 100ms is considered a slow running query
 
