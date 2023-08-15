@@ -276,8 +276,15 @@ Type "it" for more
 >
 ```
 
-## Convert SQL to MongoDB query
+## Converting SQL to MongoDB query:
+#### 1. Online sites
 - https://www.javainuse.com/sql2mongo
 - https://www.site24x7.com/tools/sql-to-mongodb.html
+
+#### 2. NoSQLBooster for MongoDB
+Click the "SQL" icon (left to the "Run" icon) to open a new SQL query tab:
+
+![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/1d57fdda-03f5-4980-8b61-d9f8c487ca78)
+
 
 
