@@ -650,3 +650,71 @@ go
 select sqlserver_start_time as  [SQL Server Instance Uptime] from sys.dm_os_sys_info
 ;
 ```
+## Backup Check
+````sql
+select * from
+	(
+		-- Databases with full backup over 7 Days old 
+		SELECT 
+		   CONVERT(CHAR(100), SERVERPROPERTY('Servername')) AS Server, 
+		   msdb.dbo.backupset.database_name, 
+		   CASE msdb..backupset.type 
+			  WHEN 'D' THEN 'Database' 
+			  WHEN 'L' THEN 'Log' 
+			  WHEN 'I' THEN 'Differential' 
+		   END AS [backup type],
+		   MAX(msdb.dbo.backupset.backup_finish_date) AS [Last Backup Date], 
+		   DATEDIFF(DD, MAX(msdb.dbo.backupset.backup_finish_date), GETDATE()) AS [Backup Age (Days)] 
+		FROM 
+		   msdb.dbo.backupset 
+		WHERE 
+		   msdb.dbo.backupset.type = 'D'  
+		   and msdb.dbo.backupset.database_name not in ('tempdb', 'SmartControl','SmartControlAgent')
+		   and msdb.dbo.backupset.database_name in (select name from sys.databases where state = 0 and is_in_standby=0 and is_read_only=0)
+		GROUP BY 
+		   msdb.dbo.backupset.database_name, msdb..backupset.type
+		HAVING 
+		   (MAX(msdb.dbo.backupset.backup_finish_date) < DATEADD(DD, -7, GETDATE()))  
+
+		UNION
+
+		-- Databases with Differential backup over 1 Days old 
+		SELECT 
+		   CONVERT(CHAR(100), SERVERPROPERTY('Servername')) AS Server, 
+		   msdb.dbo.backupset.database_name, 
+		   CASE msdb..backupset.type 
+			  WHEN 'D' THEN 'Database' 
+			  WHEN 'L' THEN 'Log' 
+			  WHEN 'I' THEN 'Differential' 
+		   END AS [backup type],
+		   MAX(msdb.dbo.backupset.backup_finish_date) AS [Last Backup Date], 
+		   DATEDIFF(DD, MAX(msdb.dbo.backupset.backup_finish_date), GETDATE()) AS [Backup Age (Days)] 
+		FROM 
+		   msdb.dbo.backupset 
+		WHERE 
+		   msdb.dbo.backupset.type = 'I'  
+		   and msdb.dbo.backupset.database_name not in ('tempdb', 'SmartControl','SmartControlAgent')
+		   and msdb.dbo.backupset.database_name in (select name from sys.databases where state = 0 and is_in_standby=0 and is_read_only=0)
+		GROUP BY 
+		   msdb.dbo.backupset.database_name, msdb..backupset.type
+		HAVING 
+		   (MAX(msdb.dbo.backupset.backup_finish_date) < DATEADD(DD, -1, GETDATE()))  
+
+		UNION  
+
+		-- Databases without any backup history 
+		SELECT      
+		   CONVERT(CHAR(100), SERVERPROPERTY('Servername')) AS Server,  
+		   master.sys.sysdatabases.NAME AS database_name,  
+		   NULL AS [backup type],
+		   NULL AS [Last Backup Date],  
+		   9999 AS [Backup Age (Days)]  
+		FROM 
+		   master.sys.sysdatabases 
+		   LEFT JOIN msdb.dbo.backupset ON master.sys.sysdatabases.name = msdb.dbo.backupset.database_name 
+		WHERE 
+		   msdb.dbo.backupset.database_name IS NULL 
+		   AND master.sys.sysdatabases.name not in ('tempdb', 'SmartControl','SmartControlAgent')
+		   AND master.sys.sysdatabases.name in (select name from sys.databases where state = 0 and is_in_standby=0 and is_read_only=0)
+) a;
+````
