@@ -149,7 +149,7 @@ Searching for errors inside log file (bash):
 cat /var/log/mongodb/mongod.log | grep '** ERROR:'
 
 -- Or
-# cat /var/log/mongodb/mongod.log | /run/mtools/jq
+cat /var/log/mongodb/mongod.log | /run/mtools/jq
 ```
 
 - Explaining Log Messages codes:
