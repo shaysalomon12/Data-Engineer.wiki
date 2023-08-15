@@ -1,7 +1,7 @@
 ## Configuration file
 This will usually be at:
 ```
-/etc/mongod.conf
+cat /etc/mongod.conf
 ```
 
 ## Connnection String:
