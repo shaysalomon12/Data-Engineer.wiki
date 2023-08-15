@@ -51,7 +51,8 @@ order by 2 desc
 ### 8. You can also view a detailed properties for each event in the Deadlock Graph by clicking it:
 ![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/213a01a7-5acf-4455-83b9-a3fd741fc259)
 
-For more details look in the link below. 
-- https://ajaydwivedi.com/errors/analyzing-deadlock-issues/
-At the bottom of the page you can find a short presentation explaining how to analyze **Deadlock Graph** using "SQL Sentry Plan Explorer".
+For more details look in the link below. <br>
+At the bottom of the page you can find a short presentation explaining how to analyze **Deadlock Graph** using "SQL Sentry Plan Explorer": <br>
+https://ajaydwivedi.com/errors/analyzing-deadlock-issues/
+
 
