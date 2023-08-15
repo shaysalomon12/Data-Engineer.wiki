@@ -37,17 +37,17 @@ order by 2 desc
 ;
 ```
 
-## 5. Save the newly opened *.xml window as *.xdl (Deadlock File).
+### 5. Save the newly opened *.xml window as *.xdl (Deadlock File).
 
-## 6. Open the file using "SQL Sentry Plan Explorer" (Open Session -> Select xdl file):
+### 6. Open the file using "SQL Sentry Plan Explorer" (Open Session -> Select xdl file):
 ![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/50676020-b304-43e3-ad3c-c57a7a15005b)
 
-## 7. To view the order of events and objects lock requests between the sessions click the play icon at the bottom-left corner of "SQL Sentry Plan Explorer":
+### 7. To view the order of events and objects lock requests between the sessions click the play icon at the bottom-left corner of "SQL Sentry Plan Explorer":
 ![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/371ae5e5-f581-4e52-a350-8d58aae874ac)
 
-## 8. You can also view a detailed properties for each event in the Deadlock Graph by clicking it:
+### 8. You can also view a detailed properties for each event in the Deadlock Graph by clicking it:
 ![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/213a01a7-5acf-4455-83b9-a3fd741fc259)
 
-
-For more details look in the lonk below. At the bottom of the page you can find a short presentation explaining how to analyze **Deadlock Graph** using "SQL Sentry Plan Explorer".
-https://ajaydwivedi.com/errors/analyzing-deadlock-issues/
+For more details look in the lonk below. 
+At the bottom of the page you can find a short presentation explaining how to analyze **Deadlock Graph** using "SQL Sentry Plan Explorer".
+- https://ajaydwivedi.com/errors/analyzing-deadlock-issues/
