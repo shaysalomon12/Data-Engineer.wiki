@@ -284,7 +284,6 @@ Type "it" for more
 #### 2. NoSQLBooster for MongoDB
 Click the "SQL" icon (left to the "Run" icon) to open a new SQL query tab:
 
-![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/1d57fdda-03f5-4980-8b61-d9f8c487ca78)
 
 
 
