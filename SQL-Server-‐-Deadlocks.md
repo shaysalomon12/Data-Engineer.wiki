@@ -25,8 +25,11 @@ INSERT INTO #errorlog EXEC sp_readerrorlog;
 SELECT @tag = text
 FROM #errorlog 
 WHERE [Text] LIKE 'Logging%MSSQL\Log%';
+
 DROP TABLE #errorlog;
+
 SET @path = SUBSTRING(@tag, 38, CHARINDEX('MSSQL\Log', @tag) - 29);
+
 SELECT 
   CONVERT(xml, event_data).query('/event/data/value/child::*') AS DeadlockReport,
   CONVERT(xml, event_data).value('(event[@name="xml_deadlock_report"]/@timestamp)[1]', 'datetime') 
