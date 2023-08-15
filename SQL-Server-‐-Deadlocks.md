@@ -1,16 +1,23 @@
-### 1. Starting from SQL Server 2012 and further, we have a default system event session named 'system_health. 
-Nagivate to: 
-- Management > Extended Events > Sessions > sytem_health.
+### 1. Starting from SQL Server 2012, we have a default system event session named 'system_health'. 
+From SSMS nagivate to: <br>
+**Management > Extended Events > Sessions > sytem_health**
 
 ![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/12571875-82ea-4817-9911-1cfb4c8581b0)
 
-### 2. Double click on ‘package0.event_file’ to view Target Data collected by extended event. You shall get a screen as below:
+### 2. Double click on ‘package0.event_file’ to view Target Data collected by extended event. <br> 
+You shall get a screen as below:
 ![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/679ec411-fc21-4f42-8368-a503a6178f49)
 
-Now, click filter from ‘Extended Events’ menu, or by directly clicking the filters button as shown in above screenshot.
-Choose ‘name’ as field, and provide value equal to 'xml_deadlock_report' under value and then Press Apply. We can also, apply filter on time here.
+Now, click filter from ‘Extended Events’ menu, or by directly clicking the filters button.<br>
+Choose ‘name’ as field, and provide value equal to 'xml_deadlock_report' under value and then Press Apply.<br>
+We can also, apply filter on date & time.
 
-### 3. Once filters applied, we should see only deadlock report items on Target Data window. Now, select any xml_deadlock_report line item, and double click on value field inside Details tab. This will open deadlock report in xml format in another window.
+### 3. Once filters applied, we should see only deadlock report items on Target Data window.<br> 
+Now, select any xml_deadlock_report line item, and double click on value field inside Details tab.<br> 
+This will open deadlock report in xml format in another window.
+
+
+
 
 ### 4. alternatively, you can run the script below to get deadlocks:  
 
