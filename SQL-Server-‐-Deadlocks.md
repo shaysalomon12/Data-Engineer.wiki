@@ -1,6 +1,8 @@
-### 1. Starting from SQL Server 2012 and further, we have a default system event session named 'system_health. Nagivate to Management > Extended Events > Sessions > sytem_health.
+### 1. Starting from SQL Server 2012 and further, we have a default system event session named 'system_health. 
+Nagivate to: 
+- Management > Extended Events > Sessions > sytem_health.
 
-![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/6336b235-9a99-45b2-bbcb-ae91d8e2b2e9)
+![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/12571875-82ea-4817-9911-1cfb4c8581b0)
 
 ### 2. Double click on ‘package0.event_file’ to view Target Data collected by extended event. You shall get a screen as below:
 ![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/679ec411-fc21-4f42-8368-a503a6178f49)
