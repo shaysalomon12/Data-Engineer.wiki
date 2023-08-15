@@ -6,17 +6,20 @@ From SSMS nagivate to: <br>
 
 ### 2. Double click on ‘package0.event_file’ to view Target Data collected by extended event. <br> 
 You shall get a screen as below:
+
 ![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/679ec411-fc21-4f42-8368-a503a6178f49)
 
 Now, click filter from ‘Extended Events’ menu, or by directly clicking the filters button.<br>
 Choose ‘name’ as field, and provide value equal to 'xml_deadlock_report' under value and then Press Apply.<br>
 We can also, apply filter on date & time.
 
-### 3. Once filters applied, we should see only deadlock report items on Target Data window.<br> 
-Now, select any xml_deadlock_report line item, and double click on value field inside Details tab.<br> 
+### 3. Once filters applied, we should see only deadlock report items on Target Data window. Now, select any xml_deadlock_report line item, and double click on value field inside Details tab. 
+
+![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/9f12c8b3-0084-4e71-839f-ee605f4f4797)
+
 This will open deadlock report in xml format in another window.
 
-
+![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/61e5507f-dade-4198-ab4e-a92ff97bd503)
 
 
 ### 4. alternatively, you can run the script below to get deadlocks:  
@@ -46,6 +49,12 @@ WHERE OBJECT_NAME like 'xml_deadlock_report'
 order by 2 desc
 ;
 ```
+
+**Output**
+
+![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/5649b2ed-04e8-4e54-958c-389fce9f62a2)
+
+To create a Deadlock Graph - Click on any of the XMLs under the DeadlockReport column. It will open in a new SSMS tab.
 
 ### 5. Save the newly opened *.xml window as *.xdl (Deadlock File).
 
