@@ -551,7 +551,7 @@ WHERE db_id(db.name) > 4
 GROUP BY db.name,  ds.Total_Size_MB
 ORDER BY 3 desc
 ;
-```sql
+```
 
 ## Azure Backup Center
 - https://learn.microsoft.com/en-us/azure/backup/restore-sql-database-azure-vm
