@@ -65,9 +65,13 @@ yum install openssh-clients openssh-server passwd
 8. Start ssh server (bash):
 ```bash
 systemctl start sshd
+systemctl enable sshd
 ``` 
 
-9. Connect to Linux from MobaXterm (or Putty):
+9. Set the root password (bash)
+passwd
+
+10. Connect to Linux from MobaXterm (or Putty):
 ```
 ssh root@127.0.0.1 -p 22
 ```
