@@ -69,7 +69,9 @@ systemctl enable sshd
 ``` 
 
 9. Set the root password (bash)
+```
 passwd
+```
 
 10. Connect to Linux from MobaXterm (or Putty):
 ```
