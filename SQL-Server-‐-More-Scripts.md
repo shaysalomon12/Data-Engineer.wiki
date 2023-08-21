@@ -721,3 +721,8 @@ select * from
 
 ## Install SQL Server Command Line Tools SQLCMD and BCP on RHEL 8.1
 - https://www.mssqltips.com/sqlservertip/7036/install-sqlcmd-bcp-sql-server-redhat-linux/
+
+### How to trace SQL Server database errors and exceptions with SQL Profiler
+- https://nimblegecko.com/how-to-trace-sql-server-database-errors-and-exceptions-with-sql-profiler/
+
+
