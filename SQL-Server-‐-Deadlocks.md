@@ -70,3 +70,6 @@ To create a Deadlock Graph - Click on any of the XMLs under the DeadlockReport c
 For more details look in the link below. <br>
 At the bottom of the page you can find a short presentation explaining how to analyze **Deadlock Graph** using "SQL Sentry Plan Explorer": <br>
 https://ajaydwivedi.com/errors/analyzing-deadlock-issues/
+
+### 9. How to read the Deadlock Graph
+https://www.sqlshack.com/understanding-the-xml-description-of-the-deadlock-graph-in-sql-server/
