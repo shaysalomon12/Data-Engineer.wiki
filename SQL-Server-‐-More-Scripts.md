@@ -718,3 +718,6 @@ select * from
 		   AND master.sys.sysdatabases.name in (select name from sys.databases where state = 0 and is_in_standby=0 and is_read_only=0)
 ) a;
 ````
+
+## Install SQL Server Command Line Tools SQLCMD and BCP on RHEL 8.1
+- https://www.mssqltips.com/sqlservertip/7036/install-sqlcmd-bcp-sql-server-redhat-linux/
