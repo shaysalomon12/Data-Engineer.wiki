@@ -5,6 +5,8 @@
 SELECT
   r.trx_id waiting_trx_id,
   trx.trx_started,
+  lw.wait_started,
+  lw.wait_age_secs wait_in_sec,
   trx.trx_wait_started,
   trx.trx_operation_state,
   r.trx_mysql_thread_id waiting_thread,
@@ -16,12 +18,11 @@ SELECT
   trx.trx_wait_started,
   b.trx_rows_locked rows_locked,
   b.trx_isolation_level,
-  trx.trx_state,
-  dl.object_schema,
-  dl.object_name,
-  dl.partition_name,
-  dl.SUBPARTITION_NAME,
-  dl.index_name,
+  dl.object_schema locked_object_schema,
+  dl.object_name locked_object_name,
+  dl.partition_name locked_partition_name,
+  dl.SUBPARTITION_NAME locked_subpartition_name,
+  dl.index_name locke_index_name,
   dl.lock_type,
   dl.lock_mode,
   dl.lock_status
@@ -31,6 +32,7 @@ INNER JOIN information_schema.innodb_trx r ON r.trx_id = w.requesting_engine_tra
 LEFT JOIN performance_schema.events_statements_current esc ON esc.thread_id = w.blocking_thread_id
 LEFT JOIN information_schema.innodb_trx trx ON trx.trx_id = r.trx_id
 LEFT JOIN performance_schema.data_locks dl ON dl.ENGINE_TRANSACTION_ID = r.trx_id AND dl.LOCK_STATUS = 'waiting'
+LEFT JOIN sys.innodb_lock_waits lw ON lw.waiting_trx_id = r.trx_id
 ;
 
 ```
