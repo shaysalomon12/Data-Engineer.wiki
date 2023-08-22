@@ -4,18 +4,35 @@
 ```sql
 SELECT
   r.trx_id waiting_trx_id,
+  trx.trx_started,
+  trx.trx_wait_started,
+  trx.trx_operation_state,
   r.trx_mysql_thread_id waiting_thread,
   r.trx_query waiting_query,
   b.trx_id blocking_trx_id,
   b.trx_mysql_thread_id blocking_thread,
-  b.trx_query blocking_query,
   esc.sql_text blocking_sql_text,
+  trx.trx_state,
+  trx.trx_wait_started,
   b.trx_rows_locked rows_locked,
-  b.trx_isolation_level
+  b.trx_isolation_level,
+  trx.trx_state,
+  dl.object_schema,
+  dl.object_name,
+  dl.partition_name,
+  dl.SUBPARTITION_NAME,
+  dl.index_name,
+  dl.lock_type,
+  dl.lock_mode,
+  dl.lock_status
 FROM       performance_schema.data_lock_waits w
 INNER JOIN information_schema.innodb_trx b ON b.trx_id = w.blocking_engine_transaction_id
 INNER JOIN information_schema.innodb_trx r ON r.trx_id = w.requesting_engine_transaction_id
-LEFT JOIN performance_schema.events_statements_current esc ON esc.thread_id = w.blocking_thread_id;
+LEFT JOIN performance_schema.events_statements_current esc ON esc.thread_id = w.blocking_thread_id
+LEFT JOIN information_schema.innodb_trx trx ON trx.trx_id = r.trx_id
+LEFT JOIN performance_schema.data_locks dl ON dl.ENGINE_TRANSACTION_ID = r.trx_id AND dl.LOCK_STATUS = 'waiting'
+;
+
 ```
 
 - Deadlocks:
