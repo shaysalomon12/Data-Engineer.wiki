@@ -725,4 +725,6 @@ select * from
 ### Trace SQL Server database errors and exceptions with SQL Profiler
 - https://nimblegecko.com/how-to-trace-sql-server-database-errors-and-exceptions-with-sql-profiler/
 
+### Scrambling VARCHAR / Text Data in SQL Server
+- http://techbrat.blogspot.com/2012/12/scrambled.html
 
