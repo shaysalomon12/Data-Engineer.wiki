@@ -1,4 +1,4 @@
-### Starting with MySQL 8:
+### For MySQL 8:
 - Table locks:
 
 ```sql
@@ -40,4 +40,5 @@ LEFT JOIN sys.innodb_lock_waits lw ON lw.waiting_trx_id = r.trx_id
 - Deadlocks:
 
 Set global parameter innodb_print_all_deadlocks=1
+
 Deadlock information will be written to MySQL error log
