@@ -114,8 +114,10 @@ Output: Twgo Sqntkgwf
 
 - Private + Last names Hebrew
 ```sql
-select dbo.fnRandomizedText('אריק ברמן');					-- םפטח צןמב
+select dbo.fnRandomizedText('אריק ברמן');					
 ```
+Output: -- םפטח צןמב
+
 - Id
 ```sql
 select dbo.fnRandomizedText(024511278);						
@@ -128,15 +130,15 @@ select dbo.fnRandomizedText('4580-3211-5210-3120');
 ```
 Output: 5666-6672-5634-8447
 
-Columns:
-table - table in a database with schema name
-column_id - number of column in a database
-column_name - column name
-rel - relationship symbol ('>-') indicating foreign key and direction
-primary_table - referenced table
-pk_column_name - referenced column
-no - column id in a key constraint
-fk_constraint_name - foreign key constraint name
+### Some Columns in dm_inventory Table:
+- table_name - table in a database with schema name
+- column_id - number of column in a database
+- column_name - column name
+- relationship - symbol ('>-') indicating foreign key and direction
+- primary_table - referenced table
+- pk_column_name - referenced column
+- no - column id in a key constraint
+- fk_constraint_name - foreign key constraint name
 
 ## Data Masking steps
 - 1. Identify tables & columns that are candidates for data masking
