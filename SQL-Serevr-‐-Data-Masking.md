@@ -140,8 +140,8 @@ Output: 5666-6672-5634-8447
 - no - column id in a key constraint
 - fk_constraint_name - foreign key constraint name
 
-## Data Masking steps
-- 1. Identify tables & columns that are candidates for data masking
+### Data Masking steps
+#### 1. Identify tables & columns that are candidates for data masking
 Populate the personally identifiable information (PII) table DBA.dbo.dm_inventory
 ```sql
 WITH pk AS (
@@ -203,7 +203,7 @@ order by schema_name(tab.schema_id) + '.' + tab.name, col.[name];
 select * from DBA.dbo.dm_inventory order by 3,4;
 ```
 
-- 2. Clone cetgroups3 database
+#### 2. Clone cetgroups3 database
 ```sql
 BACKUP DATABASE cetgroups3 TO DISK = 'F:\Backup\cetgroups3_20230705.bak' WITH STATS=10, COMPRESSION;
 
@@ -212,7 +212,7 @@ WITH
    MOVE 'CetGroups3' TO 'D:\SqlData\CetGroups3_dm.mdf',
    MOVE 'CetGroups3_log' TO 'F:\SqlLog\CetGroups3_dm_log.ldf';
 ```
-- 3. Create the data masking SP from database DBA
+#### 3. Create the data masking SP from database DBA
 ```sql
 ALTER PROCEDURE [dbo].[sp_data_masking] (
 	@DB_Name			NVARCHAR(128)
@@ -312,12 +312,12 @@ END
 GO
 ```
 
-- 4. Run data masking for specified database ('cetgroups3_dm')
+#### 4. Run data masking for specified database ('cetgroups3_dm')
 ```sql
 EXEC sp_data_masking 'cetgroups3_dm';
 ```
 
-- 5. Monitor Data Masking Progress Status
+#### 5. Monitor Data Masking Progress Status
 ```sql
 SELECT
 	ja.job_id,
