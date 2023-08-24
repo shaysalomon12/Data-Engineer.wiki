@@ -37,8 +37,11 @@ LEFT JOIN sys.innodb_lock_waits lw ON lw.waiting_trx_id = r.trx_id
 
 ```
 
-- Deadlocks:
+### Deadlocks:
 
 Set global parameter innodb_print_all_deadlocks=1
 
 Deadlock information will be written to MySQL error log
+
+### An InnoDB Deadlock Example
+- https://dev.mysql.com/doc/refman/8.0/en/innodb-deadlock-example.html
