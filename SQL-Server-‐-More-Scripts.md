@@ -1,13 +1,13 @@
-## Find Unused Databases in SQL Server:
+### Find Unused Databases in SQL Server:
 - https://www.mssqltips.com/sqlservertip/6876/how-to-find-unused-databases-in-sql-server/
 
-## Ola Hallengren’s free database maintenance scripts
+### Ola Hallengren’s free database maintenance scripts
 - https://ola.hallengren.com/
 
-## SQL Server database backup history and no backups:
+### SQL Server database backup history and no backups:
 - https://www.mssqltips.com/sqlservertip/1601/script-to-retrieve-sql-server-database-backup-history-and-no-backups/
 
-## Create CPU stress
+### Create CPU stress
 ```sql
 declare @i int = 0;
 
@@ -26,7 +26,7 @@ begin
 end
 ```
 
-## Populate a table using while loop
+### Populate a table using while loop
 ```sql
 create table demo123(id int, text varchar(100));
 
@@ -43,7 +43,7 @@ GO
 select * from demo123;
 ```
 
-## Databases Size
+### Databases Size
 - https://database.guide/6-ways-to-check-the-size-of-a-database-in-sql-server-using-t-sql/
 
 ```sql
@@ -64,7 +64,7 @@ GROUP BY db.name, db.recovery_model_desc, db.database_id
 ;
 ```
 
-## Datafiles size per Database
+### Datafiles size per Database
 ```sql
 SELECT 
     db.name AS                                   [Database Name], 
@@ -87,12 +87,12 @@ FROM
 ORDER BY 5 desc;
 ```
 
-## Table size
+### Table size
 ```sql
 EXEC sp_spaceused N'dbo.DevErrorLog';
 ```
 
-## Batch copy between 2 tables in chuncks
+### Batch copy between 2 tables in chuncks
 ```sql
 Source table: [USSQL].[common].[dbo].[DevErrorLog] - (remote database)
 Target table: [common].[dbo].[DevErrorLog_demo]    - (local database)  
@@ -141,7 +141,7 @@ BEGIN
 END
 ```
 
-## Populate demo table using while loop
+### Populate demo table using while loop
 ```sql
 create table demo123 (id int, text varchar(100));
 
@@ -166,7 +166,7 @@ select count(*) from demo123;
 select top 10 * from demo123;
 ``` 
 
-## Disks used and free space
+### Disks used and free space
 ```sql
 SELECT distinct(volume_mount_point) as 'Disk', 
   format(total_bytes/1048576, 'N') as 'Size (MB)', 
@@ -178,7 +178,7 @@ group by volume_mount_point, total_bytes/1048576,
   available_bytes/1048576 order by 1;
 ```
 
-## Blocking sessions
+### Blocking sessions
 ```sql
 SELECT session_id, wait_duration_ms, wait_type, blocking_session_id 
 FROM sys.dm_os_waiting_tasks 
@@ -186,7 +186,7 @@ WHERE blocking_session_id <> 0
 GO
 ```
 
-## Jobs
+### Jobs
 ```sql
 -- Currently running jobs - script 1
 SELECT
@@ -255,7 +255,7 @@ SELECT sjob.name AS JobName
 ;
 ```
 
-## Run job AZURE_DEV_ETL on remote Instance using Linked Server BIDEV16
+### Run job AZURE_DEV_ETL on remote Instance using Linked Server BIDEV16
 ```sql
 DECLARE 
 	@linked_srv	varchar(20)	= '[BIDEV16]',
@@ -268,7 +268,7 @@ print (@cmd)
 exec (@cmd);
 ```
 
-## List currently running jobs on remote instance USSQL
+### List currently running jobs on remote instance USSQL
 ```sql
 set @cmd =  'SELECT ' +
                 'job.name, ' +
@@ -302,7 +302,7 @@ print (@cmd)
 exec (@cmd);
 ```
 
-## Tables size with rows (for current database)
+### Tables size with rows (for current database)
 ```sql
 select * from (
 SELECT
@@ -320,7 +320,7 @@ INNER JOIN sys.schemas s ON t.schema_id = s.schema_id
 GROUP BY t.Name, s.Name, p.Rows
 ) a order by Total_MB desc;
 ```
-## List size for ALL tables from ALL databases
+### List size for ALL tables from ALL databases
 ```sql
 select upper (@@SERVERNAME)
 GO
@@ -360,7 +360,7 @@ SET NOCOUNT OFF
 SELECT TOP 50 * FROM #AllTables ORDER BY Total_MB desc;
 ```
 
-## Backups
+### Backups
 ```sql
 SELECT 
    CONVERT(CHAR(100), SERVERPROPERTY('Servername')) AS Server, 
@@ -392,7 +392,7 @@ ORDER BY
    -- msdb.dbo.backupset.backup_finish_date desc;
 ```
 
-## Top Queries from [dbo].[usp_TrackWhatsRunningNow]
+### Top Queries from [dbo].[usp_TrackWhatsRunningNow]
 ```sql
 -- Get start_id and end_id from:
 select min(id), max(id)
@@ -411,7 +411,7 @@ group by statement_text
 order by 2 desc;
 ```
 
-## Find lsn
+### Find lsn
 ```sql
 select @@SERVERNAME
 GO
@@ -432,10 +432,10 @@ where database_name = 'cetgroups3'
 order by 6 desc;
 ```
 
-## Step By Step SQL Server Log Shipping:
+### Step By Step SQL Server Log Shipping:
 - https://www.mssqltips.com/sqlservertip/2301/step-by-step-sql-server-log-shipping/
 
-## Active process
+### Active process
 ```sql
 SELECT *,
     DB_NAME(dbid) as DBName, 
@@ -449,7 +449,7 @@ WHERE 1 = 1
 ;
 ```
 
-## Find stored procedures by name in all databases
+### Find stored procedures by name in all databases
 - https://dba.stackexchange.com/questions/130399/script-to-find-the-list-of-stored-procedures-in-all-databases
 ```sql
 CREATE TABLE #SPs (db_name varchar(100), name varchar(100), object_id int);
@@ -458,7 +458,7 @@ EXEC sp_msforeachdb 'USE [?]; INSERT INTO #SPs select ''?'', name, object_id fro
 SELECT * FROM #SPs where name like '%<name_of_stored_procedure>%' order by 1;
 ```
 
-## Find stored procedures by text in all databases
+### Find stored procedures by text in all databases
 ```sql
 DROP TABLE #SPs
 GO
@@ -477,13 +477,13 @@ SELECT * FROM #SPs where text like '%cmdshell%' or text like '%Database Mail%' o
 GO
 ```
 
-## BCP (bulk copy program)
+### BCP (bulk copy program)
 - Exporting table [common].[dbo].[Thumbnailing_SourceImages] to a csv file:
 ```cmd
 C:\> BCP [common].[dbo].[Thumbnailing_SourceImages] out G:\SqlBackup\Offline_Databases\Thumbnailing_SourceImages.csv -S TESTINGSQL -U naya5 -P 9451P9Qt%&h! -c -b1000 -t, -r \n
 ```
 
-## List all failed jobs
+### List all failed jobs
 ```sql
 SELECT  
         h.server,
@@ -499,7 +499,7 @@ WHERE    h.run_status = 0 -- Failure
 ORDER BY h.instance_id DESC;
 ```
 
-## Most Active Databases by Tables access
+### Most Active Databases by Tables access
 ```sql
 select @@SERVERNAME;
 
@@ -553,11 +553,11 @@ ORDER BY 3 desc
 ;
 ```
 
-## Azure Backup Center
+### Azure Backup Center
 - https://learn.microsoft.com/en-us/azure/backup/restore-sql-database-azure-vm
 - Choose Vaults Subscription == CET AE
 
-## Run Integrity Check for all Databases
+### Run Integrity Check for all Databases
 ```sql
 DECLARE @name VARCHAR(50) -- database name 
 
@@ -579,7 +579,7 @@ CLOSE db_cursor
 DEALLOCATE db_cursor 
 ```
 
-## Convert recovery_model SIMPLE to Full
+### Convert recovery_model SIMPLE to Full
 ```sql
 select 'ALTER DATABASE [' + db.name + '] SET RECOVERY FULL WITH NO_WAIT;' AS command
 FROM sys.databases AS db
@@ -588,26 +588,26 @@ AND db.state = 0
 AND db.recovery_model_desc = 'SIMPLE';
 ```
 
-## Data Masking function
+### Data Masking function
 - http://techbrat.blogspot.com/2012/12/scrambled.html
 
-## Restore System Databases (master, msdb, model)
+### Restore System Databases (master, msdb, model)
 - Fined the exact SQL Server version and Service PAck:
 - https://www.mssqltips.com/sqlservertip/2571/restoring-sql-server-system-databases-msdb-and-model/
 
 - Restore master, msdb, model:
 https://codingsight.com/sql-server-restore-system-databases/
 
-## Restore Users Databases to point-in-timestamp
+### Restore Users Databases to point-in-timestamp
 - Using SSMS
 - https://campus.barracuda.com/product/backup/doc/15892599/how-to-restore-a-microsoft-sql-database-to-a-point-in-time/
 - Using commands
 - https://www.sentryone.com/blog/how-to-point-in-time-recovery-sql-server-database
 
-## sp_whoisactive
+### sp_whoisactive
 - https://www.sqlshack.com/monitoring-activities-using-sp_whoisactive-in-sql-server/
 
-## List connected sessions
+### List connected sessions
 ```sql
 select
 	host_name,
@@ -619,38 +619,38 @@ group by host_name, status
 order by 1;
 ```
 
-## List indexes for a table
+### List indexes for a table
 ```sql
 SP_HELPINDEX 'tablename'
 ```
 
-## When and How to Shrink Your Database
+### When and How to Shrink Your Database
 - https://www.madeiradata.com/post/when-and-how-to-shrink-your-database
 - https://www.sqlskills.com/blogs/paul/why-you-should-not-shrink-your-data-files/
 
-## Script to shrink datafiles:
+### Script to shrink datafiles:
 - https://github.com/MadeiraData/MadeiraToolbox/blob/41cc4e55cf9d687e25372148fcb88e916b2a5b29/Utility%20Scripts/Shrink_Database_File_in_Specified_Increments.sql
 - https://eitanblumin.com/2020/04/07/troubleshooting-long-running-shrink-operations/
 
-## Developer database permissions
+### Developer database permissions
 - https://davidwimbush.wordpress.com/2016/01/06/developer-database-permissions/
 - https://www.sqlservercentral.com/blogs/define-sql-server-database-permissions-for-development-team
 
-## Script to Drop All Orphaned SQL Server Database Users
+### Script to Drop All Orphaned SQL Server Database Users
 - https://www.mssqltips.com/sqlservertip/3439/script-to-drop-all-orphaned-sql-server-database-users/
 
-# How to move SQL database files (MDF and LDF) to another location
+### How to move SQL database files (MDF and LDF) to another location
 - https://www.sqlshack.com/move-sql-database-files-mdf-ldf-another-location/
 - https://www.mssqltips.com/sqlservertip/1774/move-sql-server-transaction-log-files-to-a-different-location-via-tsql-and-ssms/
 
-## SQL Server uptime
+### SQL Server uptime
 ```sql
 use master
 go
 select sqlserver_start_time as  [SQL Server Instance Uptime] from sys.dm_os_sys_info
 ;
 ```
-## Backup Check
+### Backup Check
 ````sql
 select * from
 	(
@@ -719,7 +719,7 @@ select * from
 ) a;
 ````
 
-## Install SQL Server Command Line Tools SQLCMD and BCP on RHEL 8.1
+### Install SQL Server Command Line Tools SQLCMD and BCP on RHEL 8.1
 - https://www.mssqltips.com/sqlservertip/7036/install-sqlcmd-bcp-sql-server-redhat-linux/
 
 ### Trace SQL Server database errors and exceptions with SQL Profiler
@@ -728,7 +728,7 @@ select * from
 ### Scrambling VARCHAR / Text Data in SQL Server
 - http://techbrat.blogspot.com/2012/12/scrambled.html
 
-## Change Server Collation Settings
+### Change Server Collation Settings
 - https://jotelulu.com/en-gb/support/tutorials/how-to-change-your-sql-collation-settings/
 - https://www.mssqltips.com/sqlservertip/3519/changing-sql-server-collation-after-installation/
 
