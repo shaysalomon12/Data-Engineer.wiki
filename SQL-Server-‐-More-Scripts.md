@@ -728,3 +728,7 @@ select * from
 ### Scrambling VARCHAR / Text Data in SQL Server
 - http://techbrat.blogspot.com/2012/12/scrambled.html
 
+## Change Server Collation Settings
+- https://jotelulu.com/en-gb/support/tutorials/how-to-change-your-sql-collation-settings/
+- https://www.mssqltips.com/sqlservertip/3519/changing-sql-server-collation-after-installation/
+
