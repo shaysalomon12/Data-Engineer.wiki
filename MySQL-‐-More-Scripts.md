@@ -1,6 +1,4 @@
-### For MySQL 8:
-- Table locks:
-
+### Locking information (MySQL 8)
 ```sql
 SELECT
   r.trx_id waiting_trx_id,
@@ -45,3 +43,6 @@ Deadlock information will be written to MySQL error log
 
 ### An InnoDB Deadlock Example
 - https://dev.mysql.com/doc/refman/8.0/en/innodb-deadlock-example.html
+
+### Authenticating MySQL 8.0 (Enterprise) Against Active Directory
+- [https://blog.pythian.com/authenticating-mysql-8-0-enterprise-active-directory/](https://eur03.safelinks.protection.outlook.com/?url=https%3A%2F%2Fblog.pythian.com%2Fauthenticating-mysql-8-0-enterprise-active-directory%2F&data=05%7C01%7CNaya5%40cet.ac.il%7C16ea5d4a87ad4f580cfc08dba7128f3a%7C89549929c3f447168ef40b2d475c2d50%7C0%7C0%7C638287470390497016%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C3000%7C%7C%7C&sdata=ag95b1e3md73HRRQI2YLBsnrFk8ChEyH%2FoXjzRxvIqs%3D&reserved=0)
