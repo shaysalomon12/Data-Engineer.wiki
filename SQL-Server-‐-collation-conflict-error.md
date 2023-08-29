@@ -1,5 +1,5 @@
 # Resolving 'collation conflict' error joining with temp table
-### 1. Create a table with collation "SQL_Latin1_General_CP1_CI_AS" (collation inheritted from database)
+### 1. Create a table with collation "SQL_Latin1_General_CP1_CI_AS"
 ```sql
 drop table tbl1;
 create table tbl1 (name varchar(100) collate SQL_Latin1_General_CP1_CI_AS);
@@ -11,7 +11,7 @@ insert into tbl1 select name from sys.databases;
 
 select * from tbl1;
 ```
-### 3. Verify Tabls collation
+### 3. Verify Table collation
 ```sql
 DECLARE @cDbName VARCHAR(50) = (SELECT DB_NAME()) ;
 DECLARE @cDbCollation VARCHAR(50) = CAST(DATABASEPROPERTYEX(@cDbName, 'Collation') AS VARCHAR(50)) ;
@@ -21,8 +21,8 @@ SELECT   [SchemaName]       = S.[name]
         ,[ColumnName]       = C.[name]
         ,[ColumnCollation]  = C.collation_name
         ,[DatabaseCollation]= @cDbCollation
-
-FROM    sys.schemas S
+FROM    
+        sys.schemas S
         JOIN sys.tables T ON ( T.schema_id = S.schema_id )
         JOIN sys.columns C ON ( C.object_id = T.object_id )
 WHERE   
