@@ -38,7 +38,7 @@ into #tbl1
 from tbl1 a
 join sys.databases b ON a.name = b.name
 ;
-```sql
+```
 
 Output
 ```sql
@@ -46,7 +46,7 @@ Msg 468, Level 16, State 9, Line 27
 Cannot resolve the collation conflict between "Hebrew_CI_AS" and "SQL_Latin1_General_CP1_CI_AS" in the equal to operation.
 ```
 
-### 5 Add collate database_default
+### 5. Add collate database_default to avoid the error above
 ```sql
 select a.name
 into #tbl1
@@ -55,5 +55,7 @@ join sys.databases b ON a.name = b.name collate database_default
 ;
 ```
 
-
+### 6. Drop tbl1 
+```sql
 drop table #tbl1;
+```
