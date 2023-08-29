@@ -11,7 +11,7 @@ insert into tbl1 select name from sys.databases;
 
 select * from tbl1;
 ```
-### 3. Verify Table collation
+### 3. Verify Table collation and database collation
 ```sql
 DECLARE @cDbName VARCHAR(50) = (SELECT DB_NAME()) ;
 DECLARE @cDbCollation VARCHAR(50) = CAST(DATABASEPROPERTYEX(@cDbName, 'Collation') AS VARCHAR(50)) ;
@@ -30,6 +30,11 @@ WHERE
 ORDER BY 1,2
 ;
 ```
+
+Output
+
+![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/c76ea38c-fabe-4c30-87c6-028072b5bce8)
+
 
 ### 4. Join the table with temporary table created with "Hebrew_CI_AS" (collation inheritted for tempdb)
 ```sql
