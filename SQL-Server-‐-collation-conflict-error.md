@@ -46,7 +46,7 @@ Msg 468, Level 16, State 9, Line 27
 Cannot resolve the collation conflict between "Hebrew_CI_AS" and "SQL_Latin1_General_CP1_CI_AS" in the equal to operation.
 ```
 
-### 5. Add collate database_default to avoid the error above
+### 5. To avoid the error above, add 'collate database_default' to the join
 ```sql
 select a.name
 into #tbl1
