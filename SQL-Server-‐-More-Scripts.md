@@ -46,8 +46,8 @@ select * from demo123;
 ### Databases Size
 - https://database.guide/6-ways-to-check-the-size-of-a-database-in-sql-server-using-t-sql/
 
+### Databases Details (The Blumin query)
 ```sql
--- The Blumin query
 SELECT
   server_name = CONVERT(sysname, SERVERPROPERTY('ServerName'))
 , db.name AS database_name, db.recovery_model_desc
