@@ -16,9 +16,7 @@ BACKUP LOG [database_name] TO DISK = 'G:\database_name.trn' WITH INIT
 GO
 ```
 
-```
 - Copy the full and log backup files to the secondary server that hosts the replica.
-```
 
 - On Secondary server, restore the full backup and log backup
 ```sql
