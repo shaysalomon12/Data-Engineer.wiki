@@ -99,11 +99,11 @@ Deadlock information will be written to MySQL error log
 ```bash
 #! /bin/bash
 
-TIMESTAMP=$(date +"%d%m%Y")
+TIMESTAMP=$(date +"%F")
 HOST=`echo $HOSTNAME | sed 's%\..*%%'`
 BACKUP_DIR="/backup/$TIMESTAMP"
 MARIADB_USER="root"
-MARIADB_PASSWORD="global11!"
+MARIADB_PASSWORD="********"
 MYSQL=/usr/bin/mysql
 MYSQLDUMP=/usr/bin/mysqldump
 
