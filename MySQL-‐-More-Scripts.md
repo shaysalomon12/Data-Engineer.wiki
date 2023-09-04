@@ -1,3 +1,43 @@
+### Locking information (MySQL 5.7)
+```sql
+SELECT * FROM (
+	SELECT `r`.`trx_wait_started` AS `wait_started`,
+	TIMEDIFF(NOW(), `r`.`trx_wait_started`) AS `wait_time`,
+	'Occurring' AS STATUS,
+	`b`.`trx_mysql_thread_id` AS `blocking_pid`,
+	CONCAT(tb.processlist_user, '@',  tb.processlist_host) AS blocking_user,
+	tb.processlist_db AS blocking_db,
+	`b`.`trx_id` AS `blocking_trx_id`,
+	esc.sql_text,
+	TIMEDIFF(NOW(), `b`.`trx_started`) AS `blocking_trx_age`,
+	`r`.`trx_mysql_thread_id` AS `waiting_pid`,
+	CONCAT(tl.processlist_user, '@',  tl.processlist_host) AS waiting_user,
+	tl.processlist_db AS waiting_db,
+	`r`.`trx_id` AS `waiting_trx_id`,
+	`r`.`trx_query` AS `waiting_query`,
+	`rl`.`lock_table` AS `locked_table`,
+	`rl`.`lock_index` AS `locked_index`,
+	TIMEDIFF(NOW(), `r`.`trx_started`) AS `waiting_trx_age`,
+	CONCAT('SessionID ', b.trx_mysql_thread_id, ' Is Blocking SessionID ', r.trx_mysql_thread_id) AS spec,
+	CONCAT('KILL ',`b`.`trx_mysql_thread_id`) AS kill_statement 
+FROM ((((`information_schema`.`innodb_lock_waits` `w` JOIN `information_schema`.`innodb_trx` `b` -- Blocker
+	ON ((`b`.`trx_id` = `w`.`blocking_trx_id`))) 
+JOIN `information_schema`.`innodb_trx` `r` -- Locked
+	ON ((`r`.`trx_id` = `w`.`requesting_trx_id`))) 
+JOIN `information_schema`.`innodb_locks` `bl` 
+	ON ((`bl`.`lock_id` = `w`.`blocking_lock_id`))) 
+JOIN `information_schema`.`innodb_locks` `rl` 
+	ON ((`rl`.`lock_id` = `w`.`requested_lock_id`)))
+JOIN `performance_schema`.`threads` tb
+	ON tb.processlist_id = b.trx_mysql_thread_id
+JOIN `performance_schema`.`threads` tl
+	ON tl.processlist_id = r.trx_mysql_thread_id
+JOIN `performance_schema`.`events_statements_current` esc
+	ON esc.thread_id = tb.thread_id
+ORDER BY `r`.`trx_wait_started`) a
+;
+```
+
 ### Locking information (MySQL 8)
 ```sql
 SELECT
