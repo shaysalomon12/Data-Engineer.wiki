@@ -89,4 +89,56 @@ Deadlock information will be written to MySQL error log
 - https://runops.wordpress.com/2015/03/19/how-to-setup-active-directory-authentication-in-mysql-running-on-linux/
 - https://serverfault.com/questions/456819/mysql-password-authentication-with-proxy-users-and-group-mapping
 
+### Backup Scripts
+- Add the following line to crontab to run a daily job at 01:30 
+```bash
+30 1 * * * /root/mariadb_jobs/mariadb_backup_each_schema.sh
+```
+
+- Backup Script (bash)
+```bash
+#! /bin/bash
+
+TIMESTAMP=$(date +"%d%m%Y")
+HOST=`echo $HOSTNAME | sed 's%\..*%%'`
+BACKUP_DIR="/backup/$TIMESTAMP"
+MARIADB_USER="root"
+MARIADB_PASSWORD="global11!"
+MYSQL=/usr/bin/mysql
+MYSQLDUMP=/usr/bin/mysqldump
+
+mkdir -p "$BACKUP_DIR"
+
+databases=`mysql -u$MARIADB_USER -p$MARIADB_PASSWORD -e "SHOW DATABASES;" | grep -Ev "(Database|information_schema|performance_schema)"`
+
+for db in $databases; do
+
+        dumpname=${HOST}_${db}_${TIMESTAMP}
+
+        echo Create database dump
+        echo ==============================================
+        echo
+
+        mysqldump -h localhost -u$MARIADB_USER -p$MARIADB_PASSWORD --databases $db \
+                --master-data --max_allowed_packet=1G --single_transaction --force \
+                --add-drop-table -q --triggers --routines \
+                --events | gzip > "$BACKUP_DIR/${dumpname}.gz"
+
+        if [ $? != 0 ]
+        then
+                echo "Error database dump."
+                exit 1
+        else
+                echo "$0 ended at: `date`"
+                echo "Database dump is finished successfully."
+        fi
+done
+
+#tmpwatch 168 $BACKUP_DIR
+size=`du -sh $BACKUP_DIR`
+countdb=`ls -l $BACKUP_DIR |wc -l`
+
+echo "BACKUP SIZE = $size  --- NUMBER OF DB=$countdb" | mailx -s "BACKUPSTATUS MYSQLPROF" -S smtp://mr.cet.ac.il -S from="MariaMoodle3@cet.ac.il" \ roberta@cet.ac.il dennisk@cet.ac.il
+find /backup/ -mtime +20 |xargs rm -rf
+```
 
