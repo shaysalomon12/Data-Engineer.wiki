@@ -89,10 +89,11 @@ ssh root@127.0.0.1 -p 22
 
  
 # Reclaiming disk space
-- Monitor the size of file **ext4.vhdx** in directory C:\Users\ShaySalomon\AppData\Local\Docker\wsl\data
-If this file is too big and you wish to re-initialize it use the following steps.
-If you don't mind completely wiping out your docker data and re-creating it all, then you can unregister the docker-desktop-data wsl2 distro. 
-This will remove ALL containers, ALL volumes, ALL configuration, ALL downloaded images and so on. 
+- Monitor the size of file **ext4.vhdx** in directory **C:\Users\ShaySalomon\AppData\Local\Docker\wsl\data**
+- You can find **ext4.vhdx** location from Docker Desktop GUI: **Settings -> Resources -> Advanced, under "Disk image location"**
+- If this file is too big and you wish to re-initialize it use the following steps.
+- If you don't mind completely wiping out your docker data and re-creating it all, then you can unregister the docker-desktop-data wsl2 distro. 
+- This will remove ALL containers, ALL volumes, ALL configuration, ALL downloaded images and so on. 
 
 - Stop Docker Desktop (Poweshell)
 ```
