@@ -5,6 +5,7 @@
 2. Open cmd and type:
 ```cmd
 cd C:\jupyter_Notebook\github_backup
+rmdir /s Data-Engineer.wiki
 git clone https://github.com/shaysalomon12/Data-Engineer.wiki.git
 ```
 
