@@ -1,3 +1,5 @@
+# Always On - Manual Adding Database to Availability Group
+
 ### Adding database to Availability Group in AlwaysON is done from SSMS:
 - Connect to the Primary SQL Server Instance, go to "Always On Availability Group", open "Availability Groups".
 - Right click the Availability Group and choose "Add Database".
