@@ -4,8 +4,13 @@
 
 2. Open cmd and type:
 ```cmd
+rem Go to the folder that will store the wiki backup
 cd C:\jupyter_Notebook\github_backup
+
+rem Delete existing folder or rename it
 rmdir /s Data-Engineer.wiki
+
+rem Create a local backup into directory **Data-Engineer.wiki**
 git clone https://github.com/shaysalomon12/Data-Engineer.wiki.git
 ```
 
