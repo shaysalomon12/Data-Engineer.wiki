@@ -88,7 +88,7 @@ ssh root@127.0.0.1 -p 22
 ![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/a837b0bd-ebeb-4fb5-afae-23a59e3b4599)
 
  
-# Disk space
+# Reclaiming disk space
 - Monitor the size of file **ext4.vhdx** in directory C:\Users\ShaySalomon\AppData\Local\Docker\wsl\data
 If this file is too big and you wish to re-initialize it use the following steps.
 If you don't mind completely wiping out your docker data and re-creating it all, then you can unregister the docker-desktop-data wsl2 distro. 
