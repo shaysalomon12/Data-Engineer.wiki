@@ -18,12 +18,12 @@ GO
 
 CREATE TABLE #SPs (db_name varchar(100), object_name varchar(100), object_description varchar(100), text nvarchar(max));
 EXEC sp_msforeachdb 'USE [?]; 
-						INSERT INTO #SPs select ''?'', s.name +''.'' + o.name as object_name, o.type_desc, m.definition
-														from sys.sql_modules m
-														inner join sys.objects o on m.object_id = o.object_id
-														inner join sys.schemas s on s.schema_id = o.schema_id
-														order by o.name
-														';
+	INSERT INTO #SPs select ''?'', s.name +''.'' + o.name as object_name, o.type_desc, m.definition
+	FROM sys.sql_modules m
+	INNER JOIN sys.objects o on m.object_id = o.object_id
+	INNER JOIN sys.schemas s on s.schema_id = o.schema_id
+	ORDER BY o.name
+	';
 GO
 
 -- SPs
