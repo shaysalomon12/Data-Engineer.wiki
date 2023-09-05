@@ -5,7 +5,7 @@
 - Right click the Availability Group and choose "Add Database".
 - Follow the wizard to add database to the Availability Group.
 
-### If the wizard fails to complete the tasks, you can add the database manually:
+### In case the wizard fails to complete the tasks, you can add the database manually:
 The steps are based on the following link:
 - https://www.mssqltips.com/sqlservertip/5437/adding-a-database-to-an-existing-sql-server-always-on-configuration/
 
