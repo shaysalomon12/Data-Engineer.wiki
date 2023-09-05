@@ -104,4 +104,4 @@ wsl --shotdown
 wsl --unregister docker-desktop-data
 ```
 
- completely wiping out your docker data and re-creating it all, then you can unregister the docker-desktop-data wsl2 distro. But this will remove ALL containers, ALL volumes, ALL configuration, ALL downloaded images and so on. 
+-- When you start Docker Desktop, a new **ext4.vhdx** file will be created with a size of 1.5gb.
