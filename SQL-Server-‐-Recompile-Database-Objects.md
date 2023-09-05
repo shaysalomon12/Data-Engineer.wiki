@@ -1,3 +1,5 @@
+# Recompiling SPs, Views, Triggers and User Defined Functions
+
 The last step in the NewYear process is renaming database cetgroups3 to cetgroups3_old.
 After setting cetgroups3_old to OFFLINE we saw process failing trying to access database objects using cross database references with three-part notation (for example: select ... from cetgroups3.dbo.Countries)
 This was resolved by recompiling the SPs that were failing.
