@@ -104,4 +104,4 @@ wsl --shotdown
 wsl --unregister docker-desktop-data
 ```
 
--- When you start Docker Desktop, a new **ext4.vhdx** file will be created with a size of 1.5gb.
+- When you start Docker Desktop, a new **ext4.vhdx** file will be created with a size of 1.5gb.
