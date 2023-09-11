@@ -37,7 +37,7 @@ sudo systemctl start mongod
 ### Step 2: Securing MongoDB with a Password
 - Connect to the MongoDB shell:
 ```bash
-mongosh
+mongosh -u root -p
 ```
 
 - Switch to the admin database:
