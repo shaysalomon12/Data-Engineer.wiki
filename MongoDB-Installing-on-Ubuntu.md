@@ -1,4 +1,4 @@
-# How to Install and Secure MongoDB on Ubuntu 22.04
+# Install and Secure MongoDB on Ubuntu 22.04
 
 ### Prerequisites
 - Make sure your system is up-to-date by running the following command:
