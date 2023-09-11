@@ -60,5 +60,31 @@ exit
 ```
 
 ### Step 3: Enabling Authentication
+- Edit the MongoDB configuration file:
+```bash
+sudo vi /etc/mongod.conf 
+```
 
+- Find the security section in the configuration file and add the following lines:
+```bash
+security:
+  authorization: enabled
+```
+
+- Save the changes and exit the text editor.
+- Restart the MongoDB service:
+```bash
+sudo systemctl restart mongod 
+```
+
+### Verify FireWall is not running:
+- Check the status of the firewall:
+```bash
+sudo ufw status 
+```
+
+- Disable FireWall
+```bash
+sudo ufw disable
+```
 
