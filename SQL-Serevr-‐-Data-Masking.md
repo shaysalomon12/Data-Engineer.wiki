@@ -4,7 +4,7 @@ CREATE VIEW dbo.random(value) AS SELECT RAND();
 GO
 ```
 
-### Randomization Procedure for Different Data Types
+### Randomization Function for Text Columns
 ```sql
 ALTER FUNCTION dbo.fnRandomizedText (
 @OldValue AS VARCHAR(MAX)
@@ -57,7 +57,7 @@ END
 GO 
 ```
 
-### Masking Function
+### Randomization Function for Date Columns (not relevant)
 ```sql
 ALTER FUNCTION dbo.fnRandomizedText_Date (
 @OldValue AS VARCHAR(MAX)
