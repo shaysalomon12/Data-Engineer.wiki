@@ -142,7 +142,7 @@ Output: 5666-6672-5634-8447
 
 ### Data Masking steps
 #### 1. Identify tables & columns that are candidates for data masking
-Populate the personally identifiable information (PII) table DBA.dbo.dm_inventory
+Populate the **Personally Identifiable Information (PII)** table DBA.dbo.dm_inventory
 ```sql
 WITH pk AS (
 select schema_name(tab.schema_id) as [schema_name], 
