@@ -7,8 +7,8 @@ FROM
   information_schema.TABLES 
 GROUP BY 
   table_schema
-order 
-  by 2 desc;
+ORDER BY 
+  2 desc;
 ```
 
 ### Locking information (MySQL 5.7)
