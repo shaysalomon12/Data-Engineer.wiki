@@ -787,3 +787,46 @@ LEFT OUTER JOIN sys.dm_resource_governor_workload_groups g ON (g.group_id = s.gr
 LEFT OUTER JOIN profiled_sessions ON profiled_session_id = s.session_id
 ORDER BY s.session_id;
 ```
+
+### Move to a new SMTP Server
+```sql
+DECLARE
+	@account_id int,
+	@name varchar(200),
+	@servertype varchar(100),
+	@servername varchar(100) = '194.90.105.12',
+	@port int = 2526,
+	@cur CURSOR;
+BEGIN
+
+	SET @cur = CURSOR FOR 
+		SELECT [sysmail_server].[account_id]
+				,[sysmail_account].[name] AS [Account Name]
+     	FROM [msdb].[dbo].[sysmail_server]
+			INNER JOIN [msdb].[dbo].[sysmail_account]
+			ON [sysmail_server].[account_id]=[sysmail_account].[account_id]
+
+	OPEN @cur FETCH NEXT FROM @cur INTO @account_id, @name
+
+	WHILE @@FETCH_STATUS = 0
+		
+	BEGIN
+	
+		EXECUTE msdb.dbo.sysmail_update_account_sp
+			@account_name = @name
+			,@description = 'Mail account for administrative e-mail.'
+			,@mailserver_name = @servername
+			,@mailserver_type = 'SMTP'
+			,@port = @port
+		
+		PRINT ('Modified account ' + @name)
+
+		FETCH NEXT FROM @cur INTO @account_id, @name
+
+	END
+
+	CLOSE @cur;
+	DEALLOCATE @cur;
+END
+GO
+```
