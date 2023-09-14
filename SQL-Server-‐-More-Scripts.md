@@ -801,10 +801,10 @@ BEGIN
 
 	SET @cur = CURSOR FOR 
 		SELECT [sysmail_server].[account_id]
-				,[sysmail_account].[name] AS [Account Name]
-     	FROM [msdb].[dbo].[sysmail_server]
-			INNER JOIN [msdb].[dbo].[sysmail_account]
-			ON [sysmail_server].[account_id]=[sysmail_account].[account_id]
+		       ,[sysmail_account].[name] AS [Account Name]
+     	        FROM [msdb].[dbo].[sysmail_server]
+		INNER JOIN [msdb].[dbo].[sysmail_account]
+		  ON [sysmail_server].[account_id]=[sysmail_account].[account_id]
 
 	OPEN @cur FETCH NEXT FROM @cur INTO @account_id, @name
 
