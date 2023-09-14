@@ -801,9 +801,7 @@ SELECT [sysmail_server].[account_id]
   INNER JOIN [msdb].[dbo].[sysmail_account]
   ON [sysmail_server].[account_id]=[sysmail_account].[account_id]
 ;
-```
 
-```sql
 -- Make the updates
 DECLARE
 	@account_id int,
