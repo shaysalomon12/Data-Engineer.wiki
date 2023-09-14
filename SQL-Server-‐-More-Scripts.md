@@ -794,8 +794,8 @@ DECLARE
 	@account_id int,
 	@name varchar(200),
 	@servertype varchar(100),
-	@servername varchar(100) = '194.90.105.12',
-	@port int = 2526,
+	@servername varchar(100) = '<SMTP_Server_name_or_IP>',
+	@port int = <Port_number>,
 	@cur CURSOR;
 BEGIN
 
