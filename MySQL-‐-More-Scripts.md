@@ -1,3 +1,11 @@
+### Databases Size
+```sql
+SELECT table_schema AS "Database", round(SUM(data_length + index_length) / 1024 / 1024/ 1024, 2) AS "Size (GB)" 
+FROM information_schema.TABLES 
+GROUP BY table_schema
+order by 2 desc;
+```
+
 ### Locking information (MySQL 5.7)
 ```sql
 SELECT * FROM (
