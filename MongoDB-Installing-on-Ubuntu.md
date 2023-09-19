@@ -3,7 +3,8 @@
 ### Prerequisites
 - Make sure your system is up-to-date by running the following command:
 ```bash
-sudo apt update and sudo apt upgrade 
+sudo apt update
+sudo apt upgrade 
 sudo apt install gnupg2 
 ```
 
