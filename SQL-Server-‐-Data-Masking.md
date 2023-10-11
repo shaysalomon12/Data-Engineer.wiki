@@ -350,6 +350,9 @@ GO
 
 #### 4. Run data masking for specified database ('cetgroups3_dm')
 ```sql
+USE [cetgroups3_dm]
+GO
+
 EXEC sp_data_masking 'cetgroups3_dm';
 ```
 
