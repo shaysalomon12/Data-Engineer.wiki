@@ -143,9 +143,9 @@ Output: 5666-6672-5634-8447
 ### Data Masking steps
 #### 1. Identify tables & columns that are candidates for data masking
 Populate the **Personally Identifiable Information (PII)** table DBA.dbo.dm_inventory
-We use [cetgroups3], the DB you want to run Data Masking and run the following
+We use [cetgroups3_dm], the DB you want to run Data Masking and run the following
 ```sql
-USE [cetgroups3]
+USE [cetgroups3_dm]
 GO
 
 DELETE from DBA.dbo.dm_inventory WHERE db_name = db_name();
