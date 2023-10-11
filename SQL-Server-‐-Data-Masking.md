@@ -143,7 +143,13 @@ Output: 5666-6672-5634-8447
 ### Data Masking steps
 #### 1. Identify tables & columns that are candidates for data masking
 Populate the **Personally Identifiable Information (PII)** table DBA.dbo.dm_inventory
+We use [cetgroups3], the DB you want to run Data Masking and run the following
 ```sql
+USE [cetgroups3]
+GO
+
+DELETE from DBA.dbo.dm_inventory WHERE db_name = db_name();
+
 WITH pk AS (
 select schema_name(tab.schema_id) as [schema_name], 
     pk.[name] as pk_name,
@@ -155,12 +161,13 @@ from sys.tables tab
     inner join sys.index_columns ic ON ic.object_id = pk.object_id AND ic.index_id = pk.index_id
     inner join sys.columns col ON pk.object_id = col.object_id AND col.column_id = ic.column_id
 )
+INSERT into DBA.dbo.dm_inventory
 select 
 	db_name() as db_name,
 	tab.object_id,
 	schema_name(tab.schema_id) + '.' + tab.name as [table_name],
-    col.column_id,
-    col.name as column_name,
+    col1.column_id,
+    col1.name as column_name,
 	t.name as data_type,
 	case when com.definition is not null then 1 else null end as is_computed,
 	col.is_identity,
@@ -171,31 +178,34 @@ select
     fk.name as fk_constraint_name,
 	pk.pk_name as table_pk_name,
 	1 as enable_data_masking
-into DBA.dbo.dm_inventory
 from sys.tables tab
     inner join sys.columns col ON col.object_id = tab.object_id
-    left outer join sys.foreign_key_columns fk_cols ON fk_cols.parent_object_id = tab.object_id AND fk_cols.parent_column_id = col.column_id 
+	join sys.columns col1 ON col1.object_id = col.object_id
+    left outer join sys.foreign_key_columns fk_cols ON fk_cols.parent_object_id = tab.object_id AND fk_cols.parent_column_id = col1.column_id 
     left outer join sys.foreign_keys fk ON fk.object_id = fk_cols.constraint_object_id
     left outer join sys.tables pk_tab ON pk_tab.object_id = fk_cols.referenced_object_id
     left outer join sys.columns pk_col ON pk_col.column_id = fk_cols.referenced_column_id AND pk_col.object_id = fk_cols.referenced_object_id
-	left outer join pk ON pk.schema_name = schema_name(tab.schema_id) AND pk.table_name = tab.name AND pk.column_name = col.name
-	left outer join sys.types t ON col.user_type_id = t.user_type_id
-	left outer join sys.computed_columns com ON com.object_id = tab.object_id AND com.name = col.name
+	left outer join pk ON pk.schema_name = schema_name(tab.schema_id) AND pk.table_name = tab.name AND pk.column_name = col1.name
+	left outer join sys.types t ON col1.user_type_id = t.user_type_id
+	left outer join sys.computed_columns com ON com.object_id = tab.object_id AND com.name = col1.name
 where 
-	(col.name like '%name%'
-	or col.name like '%user%'
-	or col.name like '%mail%'
-	or col.name like '%addr%'
-	or col.name like '%TZ%'
-	or col.name like '%password%'
-	or col.name like '%city%'
-	or col.name like '%phone%'
-	or col.name like '%home%'
-	or col.name like '%fax%'
-	or col.name like '%birth%')
+    col.name like '%gUserID%'
+    AND
+	(col1.name like '%name%'
+	or col1.name like '%user%'
+	or col1.name like '%mail%'
+	or col1.name like '%addr%'
+	or col1.name like '%TZ%'
+	or col1.name like '%password%'
+	or col1.name like '%city%'
+	or col1.name like '%phone%'
+	or col1.name like '%home%'
+	or col1.name like '%fax%'
+	or col1.name like '%birth%')
 	AND t.name NOT IN ('uniqueidentifier', 'decimal', 'bit','float') 
-    AND col.is_identity = 0
-order by schema_name(tab.schema_id) + '.' + tab.name, col.[name];
+    AND col1.is_identity = 0
+order by schema_name(tab.schema_id) + '.' + tab.name, col.[name]
+;
 ```
 
 - List the PII inventory table
@@ -214,6 +224,9 @@ WITH
 ```
 #### 3. Create the data masking SP from database DBA
 ```sql
+USE [DBA]
+GO
+
 ALTER PROCEDURE [dbo].[sp_data_masking] (
 	@DB_Name			NVARCHAR(128)
 	)
@@ -239,11 +252,34 @@ BEGIN
 	IF OBJECT_ID('dm_log') IS NOT NULL DROP TABLE dm_log
 	CREATE TABLE dm_log ( time_date datetime, text nvarchar(max))
 
+    IF OBJECT_ID('tempdb..#gQA_UserID') IS NOT NULL DROP TABLE #gQA_UserID
+    CREATE TABLE #gQA_UserID (gUserID uniqueidentifier, nSchoolSign int)
+
 	SET XACT_ABORT, NOCOUNT ON;
 
 	BEGIN TRY
 
-		INSERT INTO dm_log VALUES (getdate(), '*** Started Data Masking for database ' + @DB_Name  + ' ***')
+        INSERT INTO dm_log VALUES (getdate(), '*** Started Data Masking for database ' + @DB_Name  + ' ***')
+
+        INSERT INTO dm_log VALUES (getdate(), 'Building QA users')
+
+        -- Populate QA users table by Semel Mosad (sSchoolSign). These users will not be Data Masked since they are not real users
+        INSERT INTO #gQA_UserID
+            select u.gUserID, s.sSchoolSign 
+            from cetgroups3..Users u
+            join cetgroups3..GroupUsers gu on gu.gUserId=u.gUserId
+            join cetgroups3..groups g on gu.gGroupId=g.gGroupId
+            join cetgroups3..Schools s on g.schoolId=s.nSchoolId
+            where s.sSchoolSign in ('123123','321321','3333333','141415','TEST-003','TEST-004','TEST-005','TEST-006','TEST-007','QA-666666','353534')
+			union
+            select 
+            u.gUserID, s.sSchoolSign 
+            from cetgroups3..Users u
+            join cetgroups3..GroupUsers gu on gu.gUserId=u.gUserId
+            join cetgroups3..Groups_hierarchy h on h.GroupId=gu.gGroupId
+            join cetgroups3..groups g on h.ParentGroupId=g.gGroupId
+            join cetgroups3..Schools s on g.schoolId=s.nSchoolId
+            where s.sSchoolSign in ('123123','321321','3333333','141415','TEST-003','TEST-004','TEST-005','TEST-006','TEST-007','QA-666666','353534')
 
 		SET @cur = CURSOR FOR
 			select table_name, column_name, data_type, is_identity, is_computed, enable_data_masking 
@@ -269,7 +305,7 @@ BEGIN
 			END
 			ELSE
 			BEGIN
-				SET @sql_cmd = 'update ' + @DB_NAME + '.' + @table_name + ' set [' + @column_name + '] = dbo.fnRandomizedText(' + @column_name+ ')'
+				SET @sql_cmd = 'update ' + @DB_NAME + '.' + @table_name + ' set [' + @column_name + '] = dbo.fnRandomizedText(' + @column_name+ ') where gUserID not in (select gUserID from #gQA_UserID)'
 			END
 				
 			-- PRINT @sql_cmd
