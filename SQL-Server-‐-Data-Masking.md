@@ -192,7 +192,7 @@ where
     col.name like '%gUserID%'
     AND
 	(col1.name like '%name%'
-	or col1.name like '%user%'
+	or (col1.name like '%user%' and col1.name != 'gUserID')
 	or col1.name like '%mail%'
 	or col1.name like '%addr%'
 	or col1.name like '%TZ%'
