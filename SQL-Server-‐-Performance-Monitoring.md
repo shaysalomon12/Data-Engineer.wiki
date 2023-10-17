@@ -63,7 +63,7 @@ SELECT
 	   and stxt.text not like 'Backup%'
 ;
 ```
- 
+
 ### Track Blocking Sessions
 ```sql
 ;with locks
@@ -138,3 +138,15 @@ SELECT
  select * from locks
  ;
 ```
+
+### Dynatrace - Top database statements
+- https://www.dynatrace.com/support/help/platform-modules/applications-and-microservices/multidimensional-analysis/top-database-statements#expand--filter-request-examples
+
+To access the Top database statements page
+
+1. In the [Dynatrace menu], select Multidimensional analysis or Databases.
+2. Select Top database statements.
+
+For example, to see top SQLs for database SQL Server "ItemStore_Ofakim":
+
+![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/95a625fd-1ead-471d-8df3-9458a6c93cde)
