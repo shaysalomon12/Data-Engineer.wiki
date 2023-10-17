@@ -150,3 +150,13 @@ To access the Top database statements page
 For example, to see top SQLs for database SQL Server "ItemStore_Ofakim":
 
 ![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/95a625fd-1ead-471d-8df3-9458a6c93cde)
+
+### Performance Dashboard Reports
+- https://www.mssqltips.com/sqlservertip/4125/sql-server-management-studio-performance-dashboard-reports-overview/
+
+1. Connect to SQL Server Instance using SSMS.
+2. Right click the instance -> Reports -> Standard Reports -> Performance Dashboard
+
+If you want to store historical data you need to install "SQL Server Management Data Warehouse":
+- https://michaelfirsov.wordpress.com/sql-server-2019-management-data-warehouse-collecting-performance-data/
+
