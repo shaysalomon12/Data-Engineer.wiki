@@ -157,6 +157,8 @@ For example, to see top SQLs for database SQL Server "ItemStore_Ofakim":
 1. Connect to SQL Server Instance using SSMS.
 2. Right click the instance -> Reports -> Standard Reports -> Performance Dashboard
 
+![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/69c58e3c-9c8b-475a-9a78-7ed174fec1f1)
+
 If you want to store historical data you need to install "SQL Server Management Data Warehouse":
 - https://michaelfirsov.wordpress.com/sql-server-2019-management-data-warehouse-collecting-performance-data/
 
