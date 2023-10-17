@@ -1,17 +1,14 @@
-*Diagnosing SQL Server High Workload*
-
-1.	sp_Whoisactive
+### sp_Whoisactive
 ```sql
 exec DBA..sp_Whoisactive @get_additional_info = 1; 
 ```
 
-/*
-http://whoisactive.com/downloads/
-This will list all active sessions with CPU, Reads, Writes, Blocking_session_id, query_plan and more.
-Need to download the latest version from the link above and run:
-*/
+- http://whoisactive.com/downloads/
+- This will list all active sessions with CPU, Reads, Writes, Blocking_session_id, query_plan and more. Need to download the latest version from the link above and run
 
--- 2.	Connected Sessions:
+
+### Connected Sessions:
+```sql
 select
 	host_name,
 	db_name(database_id) as [database],
@@ -65,9 +62,10 @@ SELECT
 	   and DB_NAME(req.database_id) <> 'DBA'
 	   and stxt.text not like 'Backup%'
 ;
-
+```
  
--- 4. Track Blocking
+### Track Blocking Sessions
+```sql
 ;with locks
  as
  (
@@ -139,4 +137,4 @@ SELECT
  )
  select * from locks
  ;
-
+```
