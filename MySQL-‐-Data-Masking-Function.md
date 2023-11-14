@@ -5,7 +5,7 @@ create database dba CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 use dba;
 ```
 
-Create the _**fnRandomizedText **_Function
+Create the _**fnRandomizedText**_ Function
 ```sql
 DELIMITER $$
 CREATE function fnRandomizedText (
@@ -28,11 +28,11 @@ BEGIN
 WHILE (nCount <= length(OldValue)) DO
 
 	SET Random = RAND();
-    SET cCurrent = SUBSTRING(OldValue, nCount, 1);
+        SET cCurrent = SUBSTRING(OldValue, nCount, 1);
 
 	-- English lowercase
 	IF ASCII(cCurrent) BETWEEN ASCII('a') AND ASCII('z') THEN
-       SET cScrambled = CHAR(ROUND(((ASCII('z') - ASCII('a') - 1) * RAND() + ASCII('a')), 0) USING UTF8MB4);
+                SET cScrambled = CHAR(ROUND(((ASCII('z') - ASCII('a') - 1) * RAND() + ASCII('a')), 0) USING UTF8MB4);
 	       
 	-- English uppercase
 	ELSEIF ASCII(cCurrent) BETWEEN ASCII('A') AND ASCII('Z') THEN
@@ -50,8 +50,8 @@ WHILE (nCount <= length(OldValue)) DO
 	ELSEIF ASCII(cCurrent) BETWEEN 1548 AND 1746 THEN
 		SET cScrambled = CHAR(ROUND(((1746 - 1548 - 1) * RAND() + 1548), 0) USING UTF8MB4);
 	
-    ELSE
-       SET cScrambled = CONVERT(cCurrent USING UTF8MB4);
+        ELSE
+                SET cScrambled = CONVERT(cCurrent USING UTF8MB4);
        
     END IF;
 	
