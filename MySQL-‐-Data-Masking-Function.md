@@ -53,9 +53,9 @@ WHILE (nCount <= length(OldValue)) DO
         ELSE
                 SET cScrambled = CONVERT(cCurrent USING UTF8MB4);
        
-    END IF;
+        END IF;
 	
-    SET NewValue = concat(NewValue,cScrambled);
+        SET NewValue = concat(NewValue,cScrambled);
 	SET nCount = nCount + 1;
     
 END WHILE;
