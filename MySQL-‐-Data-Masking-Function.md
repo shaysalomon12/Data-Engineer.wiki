@@ -1,6 +1,6 @@
 Create Database to hold the function with UTF8 CHARACTER SET and Collaction
 ```sql
-create database dba CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE dba CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 Create the _**fnRandomizedText**_ Function
