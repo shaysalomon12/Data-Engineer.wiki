@@ -5,7 +5,7 @@ create database dba CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 use dba;
 ```
 
-Create the fnRandomizedText Function
+Create the _**fnRandomizedText **_Function
 ```sql
 DELIMITER $$
 CREATE function fnRandomizedText (
