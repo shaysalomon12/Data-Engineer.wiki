@@ -1,14 +1,16 @@
 Create Database to hold the function with UTF8 CHARACTER SET and Collaction
 ```sql
 create database dba CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-
-use dba;
 ```
 
 Create the _**fnRandomizedText**_ Function
 ```sql
+USE dba;
+
+DROP FUNCTION IF EXISTS fnRandomizedText;
+
 DELIMITER $$
-CREATE function fnRandomizedText (
+CREATE FUNCTION fnRandomizedText (
 OldValue varchar(255)
 )
 RETURNS char(255)
