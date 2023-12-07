@@ -1,5 +1,5 @@
-- Connecting to HDFS in a Kerberized Cluster
-There are 2 methods:
+## Connecting to HDFS in a Kerberized Cluster
+- There are 2 methods:
 1. When you have keytab file. Do a kinit using a principal who has access to hadoop. Assuming a principal name "hdp@REALM.COM".
 ```bash
 $ kinit -kt <hdp.keytab file> hdp@REALM.COM
@@ -11,7 +11,7 @@ $ kinit hdp@REALM.COM
 Enater Password: ******
 ```
 
-- Creating keytab file
+## Creating keytab file
 ```bash
 $ ktutil
 In the shell of ktutil write:
@@ -20,7 +20,7 @@ In the shell of ktutil write:
 > quit
 ```
 
-- Get credentials for principal from keytab
+## Get credentials for principal from keytab
 ```bash
 $ klist -kt <key tab file>
 ```
