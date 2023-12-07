@@ -5,7 +5,7 @@
 $ kinit -kt <hdp.keytab file> hdp/<server_name>@REALM.COM
 ```
 
-2. Use principal and password
+2. Use principal "hdp@REALM.COM" and password
 ```bash
 $ kinit hdp@REALM.COM
 Enater Password: ******
