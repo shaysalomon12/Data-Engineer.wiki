@@ -1,3 +1,7 @@
+### Difference Between a Java Keystore and a Truststore
+https://www.baeldung.com/java-keystore-truststore-difference
+
+
 - Java KeyStore - stores private key entries, certificates with public keys, or just secret keys that we may use for various cryptographic purposes. It stores each by an alias for ease of lookup.
 
 Usually, we’ll use a keystore when we’re a server and want to use HTTPS. During an SSL handshake, the server looks up the private key from the keystore, and presents its corresponding public key and certificate to the client.
