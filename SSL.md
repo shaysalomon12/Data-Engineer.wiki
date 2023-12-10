@@ -14,6 +14,7 @@ If a client talks to a Java-based server over HTTPS, the server will look up the
 We, the client, then look up the associated certificate in our truststore. If the certificate or Certificate Authorities presented by the external server isn’t in our truststore, we’ll get an SSLHandshakeException, and the connection won’t be set up successfully.
 
 
-Server side - keystore
-Client side - truststore
+**Server side** - keystore
+
+**Client side** - truststore
 
