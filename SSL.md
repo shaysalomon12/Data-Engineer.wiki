@@ -1,3 +1,12 @@
+### Public Key vs Private Key: The Differences Between Them
+**Encryption** means converting plaintext data in a gibberish format in a way that no unauthorized person can read, interpret, or alter it without a special key. A **cryptographic key** is a long string of random, unpredictable characters. 
+
+If you use one key to encrypt and decrypt data, then it means you’re using **symmetric encryption**. 
+The keys are known as the: public key (encryption key) and the private key (decryption key).
+
+But if you’re using two separate keys — one to encrypt data and the other to decrypt it — then you’re using **asymmetric encryption** (public key encryption). The keys are known as the **public key** (encryption key) and the **private key** (decryption key).
+
+
 ### Difference Between a Java Keystore and a Truststore
 https://www.baeldung.com/java-keystore-truststore-difference
 
