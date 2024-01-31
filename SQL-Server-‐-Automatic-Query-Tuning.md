@@ -86,3 +86,27 @@ FROM sys.query_store_query qsq
 WHERE 
 	qsq.query_id = <query_id>;
 ```
+
+### 9. In case you want to revert from forced plan
+List queries in the Query Store:
+```sql
+SELECT txt.query_text_id,
+    txt.query_sql_text,
+    pl.plan_id,
+	pl.is_forced_plan,
+    qry.*
+FROM sys.query_store_plan AS pl
+INNER JOIN sys.query_store_query AS qry
+    ON pl.query_id = qry.query_id
+INNER JOIN sys.query_store_query_text AS txt
+    ON qry.query_text_id = txt.query_text_id
+WHERE pl.is_forced_plan=1;
+```
+
+After you identify the query_id and plan_id that you want to unforce, use the following example to unforce the plan:
+```sql
+EXEC sp_query_store_unforce_plan @query_id = 3, @plan_id = 55
+or
+EXEC sp_query_store_unforce_plan 3, 55;
+```
+
