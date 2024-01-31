@@ -3,7 +3,7 @@ https://www.mssqltips.com/sqlservertip/5141/sql-server-2017-automatic-query-tuni
 https://www.sqlshack.com/understanding-automatic-tuning-in-sql-server-2017/
 
 Steps:
-1. Enable the query store option
+### 1. Enable the query store option
 ```sql
 USE [DB_NAME]
 GO
@@ -20,29 +20,29 @@ ALTER DATABASE CURRENT SET QUERY_STORE
   );
 GO
 ```
-2. Clear the Procedure cache
+### 2. Clear the Procedure cache
 ```sql
 ALTER DATABASE SCOPED CONFIGURATION CLEAR PROCEDURE_CACHE;
 ```
 
-3. Clear the Query Store 
+### 3. Clear the Query Store 
 ```sql
 ALTER DATABASE CURRENT SET QUERY_STORE CLEAR ALL;
 ```
 
-4. Enable the Automatic Tuning option on the database
+### 4. Enable the Automatic Tuning option on the database
 ```sql
 ALTER DATABASE CURRENT
 SET AUTOMATIC_TUNING (FORCE_LAST_GOOD_PLAN = ON ); 
 GO
 ```
 
-5. Verify the database settings and options
+### 5. Verify the database settings and options
 ```sql
 SELECT * FROM sys.database_automatic_tuning_options 
 ```
 
-6. After a while, show tuning recommendation
+### 6. After a while, show tuning recommendation
 For each query_id we can see if a good plan was:
 	- forced (state = Success)
 	- failed to force (state = Reverted)
@@ -69,8 +69,7 @@ FROM sys.dm_db_tuning_recommendations;
 ```
 
 
-7. List forced plans
+### 7. List forced plans
 ```sql
 select * from sys.query_store_plan where is_forced_plan=1;
 ```
-
