@@ -74,21 +74,3 @@ FROM sys.dm_db_tuning_recommendations;
 select * from sys.query_store_plan where is_forced_plan=1;
 ```
 
-SELECT 
-	query_id = JSON_VALUE(details, '$.planForceDetails.queryId'),
-	reason, 
-	score,
-	JSON_VALUE(state, '$.currentValue') state,
-	JSON_VALUE(state, '$.reason') state_transition_reason,
-	script_to_force_recommendedPlanId = JSON_VALUE(details, '$.implementationDetails.script'),
-	current_plan_id = JSON_VALUE(details, '$.planForceDetails.regressedPlanId'),
-	recommended_plan_id = JSON_VALUE(details, '$.planForceDetails.recommendedPlanId'),
-	current_Plan_Execution_Count = JSON_VALUE(details, '$.planForceDetails.regressedPlanExecutionCount'),
-	recommended_Plan_Execution_Count = JSON_VALUE(details, '$.planForceDetails.recommendedPlanExecutionCount'), 
-	current_Plan_Cpu_Time_Average_microsec = cast(JSON_VALUE(details, '$.planForceDetails.regressedPlanCpuTimeAverage') as float),
-	recommended_Plan_Cpu_Time_Average_microsec = cast(JSON_VALUE(details, '$.planForceDetails.recommendedPlanCpuTimeAverage') as float),
-	current_Plan_Cpu_Time_Stddev_microsec = cast(JSON_VALUE(details, '$.planForceDetails.regressedPlanCpuTimeStddev') as float),
-	recommended_Plan_Cpu_Time_Stddev_microsec = cast(JSON_VALUE(details, '$.planForceDetails.recommendedPlanCpuTimeStddev') as float),
-	details
-FROM sys.dm_db_tuning_recommendations;
-
