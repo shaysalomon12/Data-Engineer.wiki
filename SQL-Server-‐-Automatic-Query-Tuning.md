@@ -1,8 +1,8 @@
-- Reference:
-https://www.mssqltips.com/sqlservertip/5141/sql-server-2017-automatic-query-tuning/
-https://www.sqlshack.com/understanding-automatic-tuning-in-sql-server-2017/
+### References:
+* https://www.mssqltips.com/sqlservertip/5141/sql-server-2017-automatic-query-tuning/
+* https://www.sqlshack.com/understanding-automatic-tuning-in-sql-server-2017/
 
-Steps:
+### Steps:
 ### 1. Enable the query store option
 ```sql
 USE [DB_NAME]
