@@ -42,11 +42,11 @@ GO
 SELECT * FROM sys.database_automatic_tuning_options 
 ```
 
-### 6. After a while, show tuning recommendation
+### 6. After a while, show tuning recommendations
 For each query_id we can see if a good plan was:
-	- forced (state = Success)
-	- failed to force (state = Reverted)
-	- Expired
+* Successfully forced (state = Success)
+* Failed to force (state = Reverted)
+* Expired
 
 ```sql
 SELECT 
