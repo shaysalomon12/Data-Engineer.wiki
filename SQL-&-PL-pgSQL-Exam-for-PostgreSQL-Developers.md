@@ -18,14 +18,8 @@ EMPLOYEES
 
 ```
 A. Duplicate values are not allowed in a foreign key.
-```
-```
 B. Null values are not allowed in a foreign key.
-```
-```
 C. Foreign key can be designated only to a combination of columns.
-```
-```
 D. A foreign key must match an existing value in the parent table or be NULL.
 ```
 
