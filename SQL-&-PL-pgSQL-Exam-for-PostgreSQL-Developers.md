@@ -406,13 +406,13 @@ D. a = 21, b = 10
 ```
 
 ## 25. Examine the Employees table and Write a SELECT statement which will display for each manager:
-```
-His Name (the employee who is a manager).
-His manager ID, with the heading "Manager Code".
-His department name and department location.
-How many employees work under him.
-The average salary of his employees.
-```
+
+* His Name (the employee who is a manager).
+* His manager ID, with the heading "Manager Code".
+* His department name and department location.
+* How many employees work under him.
+* The average salary of his employees.
+
 Display only managers who have more than one employee.
 
 Sort the report according to average salary of his employees, where the highest average salary will be displayed first.
@@ -421,35 +421,18 @@ Sort the report according to average salary of his employees, where the highest 
 
 The procedure will receive 2 parameters:
 
-```
-Department id (deptno)
-Percentage raise
-```
+1. Department id (deptno)
+2. Percentage raise
+
 And return 1 parameter:
-
-```
 Total sum of all raise amounts.
-```
-
-### 1.
-
-### 2.
 
 The procedure will also:
 
-```
-Calculate the new salary for each employee which belongs to the "department id" given as input, based on the "percentage raise" given also as
-input.
-Print to screen the following columns for each employee in that department:
-```
-```
-enam
-job
-mgr
-hiredate
-new salary (after the raise)
-```
-
-
-This is a offline tool, your data stays locally and is not send to any server!
-[Feedback & Bug Reports](https://github.com/jzillmann/pdf-to-markdown/issues)
+1. Calculate the new salary for each employee which belongs to the "department id" given as input, based on the "percentage raise" given also as input.
+2. Print to screen the following columns for each employee in that department:
+* enam
+* job
+* mgr
+* hiredate
+* new salary (after the raise)
