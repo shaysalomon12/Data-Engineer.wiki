@@ -11,8 +11,10 @@
 We have the following tables:
 
 ### EMPLOYEES
+![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/403934d9-e870-4c39-b5c1-57e0e2136829)
 
 ### DEPARTMENTS
+![image](https://github.com/shaysalomon12/Data-Engineer/assets/50944710/5750bda7-e936-4981-a3ea-c260ab8ef079)
 
 ## 1. Which statement about a FOREIGN KEY constraint is true?
 
