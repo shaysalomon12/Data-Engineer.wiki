@@ -126,33 +126,33 @@ D. Rows will be entered from EMPLOYEES into GOOD_EMPLOYEES for all employees who
 ```
 ## 9. Which statement would you use to query the database for employee name and department number of all employees in department 10 and 30 in alphabetic order by employee name?
 ```sql
--- A.
+-- A.  
 SELECT ename, deptno
 FROM employees
 WHERE deptno IN (10,30)
 ORDER BY ename;
-
--- B.
+ 
+-- B.  
 SELECT ename, deptno
 FROM employees
-WHERE deptno =
-AND deptno =
+WHERE deptno =10
+AND deptno =30
 ORDER BY ename;
-
--- C.
+ 
+-- C.  
 SELECT ename, deptno
 FROM employees
-WHERE deptno =
-OR deptno =
+WHERE deptno =10
+OR deptno =30
 ORDER BY ename;
-
--- D.
+ 
+-- D.  
 SELECT ename, deptno
 FROM employees
 WHERE deptno BETWEEN 10 AND 30
 ORDER BY deptno;
-
--- E. A + C
+ 
+-- E.   A + C
 ```
 ## 10. You wrote the following select statement:
 
