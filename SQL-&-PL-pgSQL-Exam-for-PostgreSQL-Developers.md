@@ -1,16 +1,16 @@
-```
+
 1. You have to answer 22 questions:
-   * Questions 1-10: choose 8.
-   * Questions 11-24: choose 12.
-   * Questions 25-26 are mandatory.
+   * Questions **1-10: choose 8**.
+   * Questions **11-24: choose 12**.
+   * Questions **25-26 are mandatory**.
 2. Questions 1-24 are 3 points each.
 3. Questions 25-26 are 20 points each.
-4. You have 120 minutes to complete this exam.
+4. **You have 120 minutes to complete this exam**.
 5. Return your answers in a text file.
-```
+
 We have the following tables:
 
-EMPLOYEES
+### EMPLOYEES
 
 ### DEPARTMENTS
 
@@ -27,79 +27,52 @@ D. A foreign key must match an existing value in the parent table or be NULL.
 
 ```
 A. To eliminate duplicate rows in the result, include the DISTINCT keyword in the SELECT clause immediately after the FROM keyword.
-```
-```
 B. You can only specify one column after the DISTINCT qualifier.
-```
-```
-C. The DISTINCT qualifier affects all the selected columns (it may be more than one), and the result represents a distinct combination of the
-columns.
-```
-```
+C. The DISTINCT qualifier affects all the selected columns (it may be more than one), and the result represents a distinct combination of the columns.
 D. By default PostgreSQL eliminates duplicate rows. DISTINCT keyword is only used in group functions.
 ```
 ## 3. Evaluate this query:
 
-```
-SELECT ename "Emp name", sal salary, deptno AS "Dept Num"
-FROM employees
-WHERE salary > 4000
-ORDER BY "Dept Num";
+```sql
+1 | SELECT ename "Emp name", sal salary, deptno AS "Dept Num"
+2 | FROM employees
+3 | WHERE salary > 4000
+4 | ORDER BY "Dept Num";
 ```
 Which line contains an error?
 
 ```
 A. 1
-```
-```
 B. 2
-```
-```
 C. 3
-```
-```
 D. 4
 ```
 ## 4. You query the database with the following command:
-
-### SELECT SUBSTR ('HELLO WORLD', 3, 3);
-
+```sql
+SELECT SUBSTR ('HELLO WORLD', 3, 3);
+```
 What is the result?
 
 ```
 A. RL
-```
-```
 B. LLO
-```
-```
 C. LO
-```
-```
 D. LE
 ```
-## 5. Which SQL statement retrieves the average salary per job in a
-
-## department?
-
-
-### -- A.
-
+## 5. Which SQL statement retrieves the average salary per job in a department?
 ```
+-- A.
 SELECT deptno, AVG(sal)
 FROM employees GROUP BY job;
-```
-```
+
 -- B.
 SELECT job, AVG(sal)
 FROM employees GROUP BY deptno;
-```
-```
+
 -- C.
 SELECT deptno, job, AVERAGE (sal)
 FROM employees GROUP BY deptno, job;
-```
-```
+
 -- D.
 SELECT deptno, job, AVG (sal)
 FROM employees GROUP BY job ,deptno;
