@@ -60,7 +60,7 @@ C. LO
 D. LE
 ```
 ## 5. Which SQL statement retrieves the average salary per job in a department?
-```
+```sql
 -- A.
 SELECT deptno, AVG(sal)
 FROM employees GROUP BY job;
@@ -77,9 +77,9 @@ FROM employees GROUP BY deptno, job;
 SELECT deptno, job, AVG (sal)
 FROM employees GROUP BY job ,deptno;
 ```
-## 6. Consider the following code snippet: what will be the last output line?
+## 6. Consider the following code snippet: 
 
-```
+```sql
 create or replace procedure do_loop()
 language plpgsql as
 $$
@@ -91,178 +91,113 @@ raise notice '%',a;
 END LOOP;
 END;
 $$;
-```
-```
+
 CALL do_loop();
 ```
-### A. 11
-
-### B. 10
-
-### C. 29
-
-### D. 30
-
-## 7. Triggers are written to be executed in response to any of the following
-
-## events:
-
+What will be the last output line?
+```
+A. 11
+B. 10
+C. 29
+D. 30
+```
+## 7. Triggers are written to be executed in response to any of the following events:
 ```
 A. A database manipulation (DML) statement (DELETE, INSERT, or UPDATE).
 B. A database definition (DDL) statement (CREATE, ALTER, or DROP).
 C. Whenever a designated event occurs and the WHEN condition associated with the trigger.
 D. All of the above.
 ```
-## 8. The EMPLOYEES table containes 14 rows. The DBA created another
-
-## table with the same structure called GOOD_EMPLOYEES
-
-
+## 8. The EMPLOYEES table containes 14 rows. The DBA created another table with the same structure called GOOD_EMPLOYEES
 What will happen if he will execute the following command:
 
-```
+```sql
 INSERT INTO good_employees
 SELECT * FROM employees
 WHERE LENGTH(ename) > 5;
 ```
-```
 A. All employees whose names are 5 characters long will be selected.
-```
-```
 B. Rows will be entered from EMPLOYEES into GOOD_EMPLOYEES only if there are more then 5 rows.
-```
-```
 C. We will receive an error because the word VALUES is missing.
-```
-```
 D. Rows will be entered from EMPLOYEES into GOOD_EMPLOYEES for all employees whose names are longer than 5 characters.
 ```
-## 9. Which statement would you use to query the database for employee name
-
-## and department number of all employees in department 10 and 30 in
-
-## alphabetic order by employee name?
-
-### -- A.
-
-```
+## 9. Which statement would you use to query the database for employee name and department number of all employees in department 10 and 30 in alphabetic order by employee name?
+```sql
+-- A.
 SELECT ename, deptno
 FROM employees
 WHERE deptno IN (10,30)
 ORDER BY ename;
-```
-```
+
 -- B.
 SELECT ename, deptno
 FROM employees
 WHERE deptno =
 AND deptno =
 ORDER BY ename;
-```
-```
+
 -- C.
 SELECT ename, deptno
 FROM employees
 WHERE deptno =
 OR deptno =
 ORDER BY ename;
-```
-```
+
 -- D.
 SELECT ename, deptno
 FROM employees
 WHERE deptno BETWEEN 10 AND 30
 ORDER BY deptno;
-```
-```
+
 -- E. A + C
 ```
 ## 10. You wrote the following select statement:
 
-```
+```sql
 SELECT empno, ename , sal + 300 FROM employees;
 ```
 The column’s heading in pgAdmin, in the result will be:
 
-
 ```
 A. empno , ename , ?column?
-```
-```
 B. Empno , Ename , Sal
-```
-```
 C. EMPNO , ENAME , SAL+ 300
-```
-```
 D. The statement would cause an error since alias is missing
 ```
 ## 11. What is the use of User Defined Exceptions?
-
 ```
 A. To capture compilation errors of the PL/pgSQL program.
-```
-```
 B. To capture PostgreSQL syntax errors.
-```
-```
 C. To capture logical run-time errors defined by the programmer.
-```
-```
 D. Answers B and C are correct.
 ```
 ## 12. A programmer wrote the following command from pgAdmin:
-
-```
+``` sql
 CALL Procedure_name;
 ```
 What will this command do?
 
 ```
 A. It will create a PL/pgSQL block in the database and execute it.
-```
-```
 B. It will execute a PL/pgSQL block which has to be already stored in the database.
-```
-```
 C. It will create a PL/pgSQL block in the database and will execute it only if it is valid.
-```
-```
 D. It will execute a PL/pgSQL block which is already stored in the database. Only if it does not exist, It will also create it.
 ```
-## 13. What is the best way to insure that an employee will not receive a salary
-
-## raise of more than 5000?
-
+## 13. What is the best way to insure that an employee will not receive a salary raise of more than 5000?
 ```
 A. Define a CHECK constraint on the SALARY column.
-```
-```
 B. Check it in the application code whenever a salary is updated.
-```
-```
 C. Create a BEFORE trigger to avoid this situation.
-```
-```
 D. Create an AFTER trigger to avoid this situation.
 ```
-## 14. Which of the following statements is incorrect regarding PL/pgSQL
-
-## programs?
-
-
+## 14. Which of the following statements is **incorrect** regarding PL/pgSQL programs?
 ```
 A. In each PL/pgSQL program you must state at least the BEGIN and END clauses.
-```
-```
 B. In each PL/pgSQL program you must not specify a DECLARE clause if there are no local variables declared in the block.
-```
-```
 C. In each PL/pgSQL program you must specify the INTO clause for each INSERT, UPDATE and DELETE command.
-```
-```
 D. If you want to handle run-time errors you must specify the EXCEPTION clause.
 ```
+
 ## 15. Examine the following PL/pgSQL block:
 
 ### DO $$
